@@ -15,3 +15,5 @@ npm run un-archivo # una sola página HTML que se abre con doble clic
 - Parámetros: `?fps` muestra la fluidez en vivo; `?sin3d` fuerza la versión sin 3D
 
 Nada está publicado y la página lleva `noindex`.
+
+Versión para GitHub Pages: `npm run pages` deja el sitio en `dist/pages`. Esa carpeta se sube a la rama `gh-pages`.
