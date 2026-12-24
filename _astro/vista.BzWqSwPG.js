@@ -1,0 +1,1 @@
+import{o as e}from"./dom.BDB-9Xpi.js";import{t}from"./estado.BC0ywFwU.js";var n=(n,r)=>{let i=e(`[data-cta]`,n);for(let[e,n]of[[`pointerenter`,1],[`focus`,1],[`pointerleave`,0],[`blur`,0]])i.addEventListener(e,()=>t.pisa=n);t.alPisar=()=>{setTimeout(()=>r.irA(`#cotizar`),r.calma?0:260)}};export{n as iniciar};

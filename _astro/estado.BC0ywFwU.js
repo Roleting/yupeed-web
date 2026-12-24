@@ -1,0 +1,1 @@
+var e={pisa:0,alPisar:null};export{e as t};
