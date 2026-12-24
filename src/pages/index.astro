@@ -1,0 +1,51 @@
+---
+import '../estilos/web.css';
+import '../estilos/espacios.css';
+import '../estilos/portada.css';
+import Automatizaciones from '../componentes/Automatizaciones.astro';
+import Cabecera from '../componentes/Cabecera.astro';
+import Cotizador from '../componentes/Cotizador.astro';
+import Inicio from '../componentes/Inicio.astro';
+import Distrito from '../espacios/distrito/Distrito.astro';
+import Web from '../espacios/web/Web.astro';
+import Comercio from '../espacios/comercio/Comercio.astro';
+import Sistemas from '../espacios/sistemas/Sistemas.astro';
+import Ia from '../espacios/ia/Ia.astro';
+import Comercial from '../espacios/comercial/Comercial.astro';
+import Integraciones from '../espacios/integraciones/Integraciones.astro';
+import Medida from '../espacios/medida/Medida.astro';
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Yupeed | Del caos al control</title>
+    <meta name="description" content="Webs, sistemas y automatizaciones para que tu negocio avance sin que todo dependa de ti." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#151318" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>(function (c) { c.add('js'); var e = null; try { e = localStorage.getItem('yupeed-animaciones'); } catch (x) {} if (e ? e === 'no' : matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('calma'); })(document.documentElement.classList)</script>
+  </head>
+  <body data-tema="oscuro" data-vista-actual="inicio">
+    <Cabecera />
+    <canvas id="escena" aria-hidden="true"></canvas>
+    <main id="contenido">
+      {/* Inicio, Automatizaciones y Cotizador van primero: sus módulos buscan sus elementos en todo el documento. */}
+      <Inicio />
+      <Automatizaciones />
+      <Cotizador />
+      <Distrito />
+      <Web />
+      <Comercio />
+      <Sistemas />
+      <Ia />
+      <Comercial />
+      <Integraciones />
+      <Medida />
+    </main>
+    <button type="button" class="vuelve" data-vuelve hidden><img src="/img/zip.webp" alt="" width="44" height="44" /><span>Otra solución</span></button>
+    <noscript><style>.vista[hidden]{display:block!important}</style></noscript>
+    <script>import '../app/principal.ts';</script>
+  </body>
+</html>

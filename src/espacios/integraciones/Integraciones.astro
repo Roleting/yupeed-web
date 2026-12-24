@@ -1,0 +1,137 @@
+---
+import './estilo.css';
+import { CONECTADO, COPIAS, escribir, FALLA, HOY, MAL, partes, PASOS, PEDIDO, POLOS } from './contenido';
+import { modulos } from './demo';
+import { DE_COPIA, icono } from './iconos';
+import { CAMPOS, CASOS, HERR, LUGARES_COPIA, PEDIDOS_MAX } from './logica';
+const [, ANA, DOS, TOTAL] = partes(2), DIBUJO = ['formulario', 'hoja', 'almacen', 'caja', 'chat'], EMPIEZA = [true, true, true, false, true, false, false, false];
+---
+<div class="vista esp integraciones" id="vista-integraciones" data-vista="integraciones" data-luz="oscuro" hidden>
+  <section class="int-entrada" data-ancla="integraciones" data-tramo="entrada" data-luz="oscuro" aria-labelledby="t-integraciones">
+    <div class="int-entrada__fondo">
+      <div class="int-mitades" aria-hidden="true"><i></i><i></i></div>
+      <h1 class="int-titulo" id="t-integraciones" tabindex="-1"><span>Integra</span><span>ciones</span></h1>
+    </div>
+    <div class="esp-fijo int-entrada__fijo" data-fijo data-arrastra data-iman>
+      <p class="int-lado int-lado--izq">Por un lado, tu web recibe el pedido.</p>
+      <p class="int-lado int-lado--der">Por el otro, tu hoja de cálculo <span data-lado-der>lo espera.</span></p>
+      <div class="int-mini int-mini--form" aria-hidden="true"><b>tu-tienda.pe</b><dl><div><dt>Nombre</dt><dd>{ANA}</dd></div><div><dt>Producto</dt><dd>{DOS}</dd></div><div><dt>Total</dt><dd>{TOTAL}</dd></div></dl></div>
+      <div class="int-mini int-mini--hoja" aria-hidden="true"><ul><li><b>Pedido</b><b>Cliente</b><b>Total</b></li><li><i>1041</i><i>Rosa</i><i>S/ 177</i></li><li class="int-mini__nueva"><i>{PEDIDO}</i><i>{ANA}</i><i>{TOTAL}</i></li></ul></div>
+      <div class="int-entrada__hueco" data-hueco="entrada"><img class="respaldo" src="/img/s-integraciones.webp" alt="" width="360" height="360" loading="lazy" /></div>
+      <div class="int-medio">
+        <p class="int-medio__tu">En medio estás tú, copiando y pegando.</p>
+        <button type="button" class="tecla tecla--oscura" data-juntar aria-describedby="int-como">Juntar las mitades</button>
+        <p class="int-medio__como" id="int-como"><span class="int-raton">Arrastra los lados o usa las flechas</span><span class="int-dedo">O arrástralas hacia el centro</span></p>
+      </div>
+      <p class="oculto" data-dice-iman aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="int-pasos" data-ancla="como-funciona" data-tramo="pasos" data-luz="oscuro" aria-label="Cómo funciona, paso a paso">
+    <div class="esp-fijo int-pasos__fijo" data-fijo>
+      <ol class="int-pasos__lista">
+        {PASOS.map((p, i) => (
+          <li class={`int-paso int-paso--${i} int-paso--${i % 2 ? 'gr' : 'bl'}`} data-paso={i}>
+            <div class="int-paso__texto">
+              <h2 tabindex={i ? undefined : '-1'}>{p.t}</h2>
+              <p data-dice={p.d}>{escribir(p.d, 2)}</p>
+              {i === 0 && (
+                <div class="int-cuantos" role="group" aria-labelledby="int-cuantos">
+                  <span id="int-cuantos">¿Cuántos polos pide?</span>
+                  <div>{POLOS.map((n) => <button type="button" data-polos={n} aria-pressed={n === 2 ? 'true' : 'false'}>{n}</button>)}</div>
+                </div>
+              )}
+            </div>
+            <div class="int-paso__dibujo" aria-hidden="true" set:html={icono(DIBUJO[i])} />
+          </li>
+        ))}
+      </ol>
+      {PASOS.map((_, i) => <div class={`int-hueco int-hueco--${i}`} data-hueco={`paso${i}`}></div>)}
+    </div>
+  </section>
+
+  <section class="int-ejemplo" data-ancla="ejemplo" data-tramo="ejemplo" data-luz="oscuro" data-ejemplo="0" aria-labelledby="t-int-ej">
+    <div class="esp-fijo int-ejemplo__fijo" data-fijo>
+      <div class="int-ejemplo__texto">
+        <h2 id="t-int-ej" tabindex="-1">El mismo pedido, escrito <span class="int-veces" data-veces-escrito>cuatro veces</span></h2>
+        <p class="int-ejemplo__guia">Una tienda de ropa de ejemplo.</p>
+        <div class="int-version" role="group" aria-label="Versión de la tienda"><button type="button" data-version="0" aria-pressed="true">Hoy</button><button type="button" data-version="1" aria-pressed="false">Conectado</button></div>
+        <ol class="int-historia" data-historia>{HOY.map((t, i) => <li data-hoy={t} data-conectado={CONECTADO[i]}>{t}</li>)}</ol>
+      </div>
+      <ul class="int-cuatro" data-cuatro aria-hidden="true">{COPIAS.map((t, i) => <li class={i === FALLA ? 'mal' : ''}><span>{t}</span><b data-hoy={i === FALLA ? MAL : PEDIDO} data-conectado={PEDIDO}>{i === FALLA ? MAL : PEDIDO}</b></li>)}</ul>
+      <div class="int-ejemplo__hueco" data-hueco="ejemplo"></div>
+    </div>
+  </section>
+
+  <section class="int-demo" data-ancla="demo" data-tramo="demo" data-luz="oscuro" data-guarda-vuelve aria-labelledby="t-int-demo">
+    <header class="int-demo__cabeza capa">
+      <div class="int-demo__titulo"><h2 id="t-int-demo" tabindex="-1"><span>Conecta dos herramientas</span> <span>y manda un dato</span></h2></div>
+      <div class="int-demo__hueco" data-hueco="demo"><img class="respaldo" src="/img/s-integraciones.webp" alt="" width="240" height="240" loading="lazy" /></div>
+      <p class="globo int-globo" data-globo aria-live="polite">Tira un cable de un puerto a otro, o toca los dos.</p>
+    </header>
+    <div class="int-mesa capa">
+      <i class="int-mesa__costura" aria-hidden="true"></i>
+      <div class="int-mesa__red" data-red>
+        <h3 class="int-mesa__h int-mesa__h--izq">Sale de</h3><h3 class="int-mesa__h int-mesa__h--der">Llega a</h3>
+        {modulos.sale.map((h, i) => (
+          <div class={`int-sale int-sale--${h}`} style={`grid-row:${i + 2}`}>
+            <button type="button" class="int-sale__b" data-izq={h} aria-pressed="false" aria-label={HERR[h].sale ? `Salida de ${HERR[h].nombre}` : `${HERR[h].nombre} Sin salida`}><Fragment set:html={icono(h)} /><span>{HERR[h].nombre}{!HERR[h].sale && <Fragment>{' '}<small>Sin salida</small></Fragment>}</span><i class={`int-puerto${HERR[h].sale ? '' : ' int-puerto--ciego'}`} data-puerto></i></button>
+            {i === 0 && (
+              <div class="int-sale__pedido">
+                <dl>{Object.values(CAMPOS).map((c) => <div><dt>{c.nombre}</dt><dd>{c.muestra}</dd></div>)}</dl>
+                <button type="button" class="tecla" data-manda>Mandar pedido</button>
+              </div>
+            )}
+          </div>
+        ))}
+        <div class="int-mesa__casos">
+          <p>¿Quieres un enredo para desenredar?</p>
+          <div>{CASOS.map((c) => <button type="button" data-caso={c.id}>{c.nombre}</button>)}</div>
+        </div>
+        {modulos.llega.map((h, i) => (
+          <div class="int-llega" data-zona-der={h} style={`grid-row:${i + 3}`}>
+            <button type="button" class="int-llega__b" data-der={h} aria-pressed="false" aria-label={`Entrada de ${HERR[h].nombre}`}><i class="int-puerto" data-puerto></i><Fragment set:html={icono(h)} /><span>{HERR[h].nombre}</span></button>
+            <em data-veces></em>
+            <ul>{HERR[h].entra.map((c) => <li data-casilla={c.id}><span>{c.nombre}</span><b></b></li>)}</ul>
+          </div>
+        ))}
+        <p class="int-mesa__vuelta" data-vuelta-n hidden></p>
+      </div>
+      <div class="int-mesa__pasa" data-resultado data-estado="espera" aria-live="polite">
+        <div><h3>Qué pasó</h3><p data-que>Manda el pedido y mira por dónde pasa.</p></div>
+        <div><h3>Cómo se arregla</h3><p data-como>Aquí te decimos qué revisar.</p><button type="button" class="tecla" data-arregla hidden></button></div>
+      </div>
+      <div class="int-mesa__puestos"><h3 id="t-int-cables">Cables puestos</h3><ul data-cables aria-labelledby="t-int-cables"></ul><button type="button" class="enlace-texto" data-limpia>Volver a empezar</button></div>
+      <div class="int-mesa__union" data-union>
+        <h3 class="int-mesa__union-h"><span>Qué campo</span> <span>va con cuál</span></h3>
+        <div class="int-mesa__union-de"><p>Sale de: <b data-campo-de>Formulario web</b></p><p>Llega a: <b data-campo-a>Hoja de cálculo</b></p></div>
+        <div class="int-mesa__campos" data-campos><div class="int-mesa__col" data-izquierda></div><div class="int-mesa__col" data-derecha></div></div>
+      </div>
+      <p class="int-mesa__nota"><span>Es una simulación con un pedido de muestra.</span> <span>Con tus herramientas revisamos cuáles tienen salida y qué campos entregan.</span></p>
+    </div>
+  </section>
+
+  <section class="int-copias" data-ancla="grafico" data-tramo="grafico" data-tapa="lavanda" data-guarda-vuelve aria-labelledby="t-int-gr">
+    <div class="int-copias__cabeza">
+      <h2 id="t-int-gr" tabindex="-1">Veces que hoy copias el mismo dato</h2>
+      <p class="int-copias__total" role="status"><strong data-total>36</strong><span data-total-t>veces al día alguien vuelve a escribir un pedido</span></p>
+    </div>
+    <div class="int-copias__rango"><label for="int-pedidos">Pedidos al día</label><output for="int-pedidos" data-pedidos-n>12</output><input id="int-pedidos" type="range" min="1" max={PEDIDOS_MAX} value="12" data-pedidos /></div>
+    <figure class="int-copias__figura">
+      <div class="int-arcos" data-arcos>
+        <svg data-arcos-svg role="img" aria-label="Copias de cada pedido"></svg>
+        <div class="int-nodos" role="group" aria-label="Dónde terminas anotando un mismo pedido">{LUGARES_COPIA.map((t, i) => <button type="button" data-lugar={i} aria-pressed={EMPIEZA[i] ? 'true' : 'false'}><Fragment set:html={icono(DE_COPIA[i])} /><span>{t}</span><small></small></button>)}</div>
+      </div>
+      <figcaption><b data-cuenta></b> <span>Cada arco es una vez que alguien lo vuelve a escribir. Es tu situación de hoy con los números que pusiste, no una promesa de ahorro.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="esp-fin int-fin" data-ancla="cierre" data-tramo="cierre" data-luz="oscuro" data-guarda-vuelve aria-labelledby="t-int-fin">
+    <div class="esp-fijo int-fin__fijo" data-fijo data-arrastra>
+      <h2 id="t-int-fin" tabindex="-1"><span>¿Qué copias</span> <span>y pegas?</span></h2>
+      <p class="int-fin__texto">Dile a Zip qué herramientas usas y qué dato repites. Él cierra la grieta.</p>
+      <div class="acciones int-fin__acciones"><a class="tecla tecla--oscura" data-cta href="#cotizar/integraciones">Cotizar mi integración</a><a class="tecla tecla--linea" href="#soluciones">Elegir otra solución</a></div>
+      <div class="int-fin__hueco" data-hueco="cierre"><img class="respaldo" src="/img/zip-feliz.webp" alt="" width="320" height="320" loading="lazy" /></div>
+    </div>
+  </section>
+</div>

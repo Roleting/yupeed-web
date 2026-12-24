@@ -1,0 +1,42 @@
+---
+import './estilo.css';
+import { SOLUCIONES } from '../../contenido/soluciones';
+import { LUGARES } from './lugares';
+const nombre = (id: string) => SOLUCIONES.find((s) => s.id === id)!.nombre;
+---
+<div class="vista esp dis" id="vista-distrito" data-vista="distrito" data-luz="oscuro" hidden>
+  <section class="dis-mundo" data-tramo="mundo" data-ancla="distrito" data-arrastra="todo" data-luz="oscuro" aria-labelledby="t-distrito">
+    <div class="dis-mapa" data-hueco="mapa"><img class="respaldo" src="/img/distrito.webp" alt="" width="1000" height="640" loading="lazy" /></div>
+    <div class="dis-campo" data-hueco="campo"></div>
+    <div class="dis-juego" data-mundo tabindex="0" role="application" aria-label="Distrito en 3D. Con las flechas mueves a Zip y con Enter entras al lugar donde está. La lista de lugares hace lo mismo."></div>
+    <div class="dis-cabeza capa">
+      <h1 id="t-distrito" tabindex="-1">Tu negocio tiene su lugar</h1>
+      <p class="pendientes dis-cuenta"><b data-cuenta>8</b> <span data-dice>mensajes sin responder</span></p>
+    </div>
+    <p class="oculto" data-voz aria-live="polite"></p>
+    <p class="dis-ayuda capa" data-ayuda><span class="dis-ayuda__raton">Muévete con las flechas, o haz clic en un edificio.</span><span class="dis-ayuda__dedo">Arrastra para correr, o toca un edificio.</span></p>
+    <article class="dis-tarjeta capa sale" data-tarjeta data-ui>
+      <p class="dis-tarjeta__negocio" data-t-negocio></p>
+      <h2 data-t-nombre></h2>
+      <p data-t-texto></p>
+      <div class="acciones"><a class="tecla" data-t-entrar href="#soluciones">Entrar</a><a class="enlace-texto" data-t-demo href="#soluciones">Probar la demo</a></div>
+    </article>
+    <div class="dis-fin capa" data-fin data-ui hidden>
+      <h2>Todo respondido. Amaneció.</h2>
+      <p>Así debería empezar tu día.</p>
+      <div class="acciones"><a class="tecla tecla--oscura" href="#cotizar">Cuéntale a Zip tu proyecto</a></div>
+    </div>
+    <div class="dis-mandos capa" data-ui>
+      <button type="button" class="tecla tecla--linea tecla--chica" data-abre-lista aria-expanded="false" aria-controls="dis-lista">Ver lista</button>
+      <button type="button" class="tecla tecla--linea tecla--chica" data-mapa aria-pressed="false">Ver todo</button>
+    </div>
+    <aside class="dis-panel capa" id="dis-lista" data-panel data-ui hidden aria-label="Lugares del distrito">
+      <ul>
+        {LUGARES.map((l) => (
+          <li data-luz-de={l.id}><i aria-hidden="true"></i><div><b>{l.negocio}</b><span>{nombre(l.id)}</span><small data-estado>Sin responder</small></div><button type="button" data-ir={l.id} aria-label={`Ir con Zip: ${l.negocio}`}>Ir</button><a href={`#${l.id}`} aria-label={`Entrar a ${nombre(l.id)}`}>Entrar</a></li>
+        ))}
+      </ul>
+      <button type="button" class="enlace-texto" data-apagar>Apagar las luces y empezar de nuevo</button>
+    </aside>
+  </section>
+</div>

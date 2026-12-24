@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+banco/dist/
+entrega/
+dist2/
+dist-video

@@ -1,0 +1,94 @@
+---
+import './estilo.css';
+import { PASOS, PREGUNTAS } from './contenido';
+import { PACIENCIA, CERCA, VISITAS } from './logica';
+---
+<div class="vista esp web" id="vista-web" data-vista="web" data-luz="claro" hidden>
+  <section class="web-entrada" data-ancla="web" data-tramo="entrada" data-luz="claro" aria-labelledby="t-web">
+    <h1 class="esp-titulo" id="t-web" tabindex="-1">Desarrollo web</h1>
+    <div class="web-entrada__texto capa">
+      <p class="entradilla">Una página que explica lo que haces y te trae consultas. Empieza como todas: en blanco.</p>
+      <div class="campo-tecla web-nombre">
+        <label for="web-nombre">Escribe el nombre de tu negocio</label>
+        <input id="web-nombre" type="text" maxlength="28" autocomplete="off" spellcheck="false" placeholder="Tu web" data-nombre />
+      </div>
+    </div>
+    <div class="web-entrada__hueco" data-hueco="entrada"><img class="respaldo" src="/img/s-web.webp" alt="" width="360" height="360" loading="lazy" /></div>
+  </section>
+
+  <section class="web-pasos" data-ancla="como-funciona" data-tramo="pasos" data-luz="claro" aria-label="Cómo funciona, paso a paso">
+    <div class="esp-fijo web-pasos__fijo" data-fijo>
+      <ol class="web-pasos__lista capa" data-pasos>
+        {PASOS.map((p, i) => <li data-paso={i}><h2>{p.t}</h2><p>{p.d}</p></li>)}
+      </ol>
+      <div class="web-pasos__hueco" data-hueco="pasos"></div>
+    </div>
+  </section>
+
+  <section class="web-ejemplo" data-ancla="ejemplo" data-tramo="ejemplo" data-luz="claro" aria-labelledby="t-web-ej">
+    <div class="esp-fijo web-ejemplo__fijo" data-fijo>
+      <div class="web-ejemplo__texto capa">
+        <h2 id="t-web-ej" tabindex="-1">Ella responde mientras tú atiendes</h2>
+        <p class="web-ejemplo__guia">Un centro de estética de ejemplo. Pregúntale algo a su página.</p>
+        <div class="elige" data-preguntas>
+          {PREGUNTAS.map((q, i) => <button type="button" data-pregunta={i} aria-pressed="false">{q.corta}</button>)}
+        </div>
+        <p class="web-ejemplo__respuesta" data-respuesta aria-live="polite"></p>
+      </div>
+      <div class="web-ejemplo__hueco" data-hueco="ejemplo"></div>
+    </div>
+  </section>
+
+  <section class="web-demo" data-ancla="demo" data-tramo="demo" data-luz="claro" data-guarda-vuelve aria-labelledby="t-web-demo">
+    <div class="capa">
+      <header class="web-demo__cabeza">
+        <h2 id="t-web-demo" tabindex="-1">Arma tu página y mándale visitas</h2>
+        <div class="web-demo__hueco" data-hueco="demo"></div>
+        <p class="globo globo--demo" data-globo-web aria-live="polite">Así como está, nadie te escribe. Pruébalo.</p>
+      </header>
+      <div class="armador">
+        <div class="armador__bandeja">
+          <h3 id="t-bloques">Bloques</h3>
+          <div class="armador__bloques" data-bloques role="group" aria-labelledby="t-bloques"></div>
+          <button type="button" class="enlace-texto" data-limpia>Volver a empezar</button>
+        </div>
+        <div class="navegador" data-navegador>
+          <div class="navegador__barra" aria-hidden="true"><i></i><i></i><i></i><span data-url>tu-negocio.pe</span></div>
+          <div class="navegador__cuerpo">
+            <ol class="pagina" data-pagina aria-label="Tu página, de arriba a abajo"></ol>
+            <div class="pagina__visitas" data-fichas aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="armador__visitas">
+          <h3>Quién entra</h3>
+          <ul class="visitas" data-visitas>
+            {VISITAS.map((v) => <li data-visita={v.id}><i class={`v-icono v-icono--${v.id}`} aria-hidden="true"></i><div><b>{v.nombre}</b><span data-estado-visita>Esperando</span></div></li>)}
+          </ul>
+          <button type="button" class="tecla" data-entran>Que entren</button>
+          <p class="armador__regla">Reglas de esta simulación: una visita se cansa si en {PACIENCIA} pantallas no encuentra lo que busca, y no baja más de {CERCA} para hallar tu botón.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="web-camino" data-ancla="grafico" data-tramo="grafico" data-tapa="grafito" data-guarda-vuelve aria-labelledby="t-web-camino">
+    <div class="web-camino__caja">
+      <div class="web-camino__texto">
+        <h2 id="t-web-camino" tabindex="-1">El camino de cada visita por tu página</h2>
+        <p class="web-camino__cuenta" role="status"><strong data-cuenta-n>0</strong> <span data-cuenta-t></span></p>
+        <ul class="web-camino__lista" data-lista></ul>
+        <div class="web-camino__consejo" data-consejo><p data-consejo-t></p><button type="button" class="tecla" data-aplicar></button></div>
+      </div>
+      <figure class="web-camino__mapa"><div data-mapa></div><figcaption>Cada bloque ocupa las pantallas de teléfono que se indican. Es una simulación con reglas simples: tu página real se mide con visitas reales.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="esp-fin web-fin" data-ancla="cierre" data-tramo="cierre" data-luz="oscuro" data-guarda-vuelve aria-labelledby="t-web-fin">
+    <div class="capa">
+      <h2 id="t-web-fin" tabindex="-1">¿Qué debería encontrar tu cliente?</h2>
+      <p>Tu página atiende también cuando cierras. Cuéntale a Zip qué tiene que decir.</p>
+      <div class="acciones"><a class="tecla" data-cta href="#cotizar/web">Cotizar mi página</a><a class="tecla tecla--linea" href="#soluciones">Elegir otra solución</a></div>
+    </div>
+    <div data-hueco="cierre"></div>
+  </section>
+</div>

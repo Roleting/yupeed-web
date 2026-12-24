@@ -1,0 +1,6 @@
+---
+// Trazados originales del kit oficial; solo cambia el color de relleno para heredar el del texto.
+import svg from '../../recursos/01-marca/Imagotipo-horizontal-Grafito.svg?raw';
+const limpio = svg.replace(/#151318/gi, 'currentColor').replace('<svg', '<svg aria-hidden="true" focusable="false"');
+---
+<Fragment set:html={limpio} />

@@ -1,0 +1,42 @@
+/* El distrito: pantalla completa, sin desplazamiento */
+.dis-mundo { height: 100svh; min-height: 480px; overflow: clip; user-select: none; -webkit-user-select: none; }
+.dis-juego { position: absolute; z-index: 2; inset: 0; } .dis-juego:focus-visible { outline-offset: -8px; border-radius: 22px; }
+.dis-mapa { position: absolute; inset: calc(var(--alto-cabecera) + 10px) 3vw 24px; }
+.dis-campo { position: absolute; inset: calc(var(--alto-cabecera) + 8px) 40px 60px; }
+.dis-cabeza::before { content: ""; position: absolute; z-index: -1; inset: -40px -90px -60px calc(var(--margen) * -1); background: radial-gradient(farthest-side at 30% 40%, var(--fondo) 40%, transparent); opacity: .85; transition: opacity .4s; } .jugando .dis-cabeza::before { opacity: 0; }
+.viendo .dis-tarjeta, .viendo .dis-fin { transform: translateY(40px); opacity: 0; visibility: hidden; pointer-events: none; }
+.dis-cabeza { position: absolute; z-index: 3; top: calc(var(--alto-cabecera) + 14px); left: var(--margen); pointer-events: none; }
+.dis-cabeza h1 { font-size: clamp(34px, min(3.5vw, 7svh), 66px); max-width: 8.6ch; }
+.dis .pendientes { margin: 18px 0 0; width: fit-content; padding: 7px 16px 8px 8px; border-radius: 15px; background: var(--grafito); color: var(--blanco); font-size: 17px; transition: transform .45s var(--curva); }
+/* Al empezar a jugar el título se retira y queda solo la cuenta. */
+.dis-cabeza h1 { transition: opacity .3s, transform .45s var(--curva); } .jugando .dis-cabeza h1 { opacity: 0; transform: translateY(-20px); } .con-3d .jugando .pendientes { transform: translateY(calc(-1 * var(--sube, 0px))); }
+.dis-ayuda { position: absolute; z-index: 3; left: 50%; bottom: 30px; translate: -50% 0; background: var(--grafito); color: var(--blanco); padding: 11px 18px 12px; border-radius: 14px; font-size: 16px; white-space: nowrap; pointer-events: none; transition: opacity .4s, transform .4s var(--curva); }
+.dis-ayuda.guardada { opacity: 0; transform: translateY(16px); } .dis-ayuda__dedo { display: none; }
+@media (pointer: coarse) { .dis-ayuda__dedo { display: inline; } .dis-ayuda__raton { display: none; } }
+.dis-tarjeta { position: absolute; z-index: 4; right: var(--margen); bottom: 32px; width: min(400px, 40vw); padding: 24px 26px 30px; border-radius: 26px; background: var(--blanco); color: var(--grafito); box-shadow: 0 9px 0 #a79fbb; transition: transform .5s var(--curva), opacity .25s, visibility 0s; }
+.dis-tarjeta.sale { transform: translateY(40px) rotate(1.5deg); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .3s, opacity .2s, visibility 0s .3s; }
+.dis-tarjeta__negocio { font-weight: 700; color: var(--violeta); letter-spacing: -.02em; } .dis-tarjeta h2 { font-size: 34px; margin: 6px 0 12px; } .dis-tarjeta p:not([class]) { line-height: 1.42; } .dis-tarjeta .acciones { margin-top: 20px; }
+.dis-mandos { position: absolute; z-index: 4; left: var(--margen); bottom: 32px; display: flex; gap: 12px; } .dis-mandos [aria-pressed="true"], .dis-mandos [aria-expanded="true"] { background: var(--lavanda); }
+.dis-panel { position: absolute; z-index: 5; left: var(--margen); bottom: 96px; width: min(430px, calc(100vw - 2 * var(--margen))); max-height: calc(100svh - var(--alto-cabecera) - 120px); overflow: auto; background: var(--grafito); color: var(--blanco); border-radius: 24px; padding: 14px 16px 10px; box-shadow: 0 8px 0 #6a5a94; scrollbar-width: thin; scrollbar-color: #4b4166 transparent; }
+.dis-panel li { display: grid; grid-template-columns: 26px 1fr auto auto; gap: 12px; align-items: center; padding: 8px 4px; }
+.dis-panel i { width: 24px; height: 24px; border-radius: 8px; background: #2c2539; box-shadow: inset 0 0 0 2px #6a5a94; } .dis-panel .hecha i { background: var(--lavanda); box-shadow: 0 0 0 4px rgb(191 164 250 / .22); }
+.dis-panel b, .dis-panel span { display: block; line-height: 1.22; } .dis-panel b { letter-spacing: -.02em; } .dis-panel span { font-size: 15px; color: #cbc4da; } .dis-panel small { font-size: 13.5px; color: #cbc4da; } .dis-panel .hecha small { color: var(--lavanda); }
+.dis-panel li button, .dis-panel li a { display: grid; place-items: center; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; font-weight: 700; font-size: 16px; letter-spacing: -.02em; text-decoration: none; background: #2c2539; color: var(--blanco); } .dis-panel li a { background: var(--lavanda); color: var(--grafito); } .dis-panel li button:hover { background: #3a324c; }
+.dis-fin { position: absolute; z-index: 4; right: var(--margen); bottom: 32px; width: min(440px, 44vw); color: var(--grafito); } .dis-fin h2 { font-size: clamp(40px, 4vw, 72px); } .dis-fin p { margin: 14px 0 20px; font-size: 20px; }
+/* Sin 3D el distrito es su lista */
+.sin-3d .dis-mundo { height: auto; min-height: 100svh; padding: calc(var(--alto-cabecera) + 14px) var(--margen) 60px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 30px 50px; align-items: start; user-select: auto; }
+.sin-3d :is(.dis-juego, .dis-ayuda, .dis-mandos, .dis-tarjeta, .dis-panel button) { display: none; } .sin-3d :is(.dis-cabeza, .dis-mapa, .dis-panel) { position: static; } .sin-3d .dis-mapa { grid-row: 2; } .sin-3d .dis-mapa .respaldo { height: auto; border-radius: 26px; }
+.sin-3d .dis-panel[hidden] { display: block !important; width: auto; max-height: none; grid-column: 2; grid-row: 1 / 3; } .sin-3d .dis-fin { position: static; color: var(--blanco); width: auto; }
+@media (max-width: 480px), (max-aspect-ratio: 17/20) {
+  .dis-cabeza { top: calc(var(--alto-cabecera) + 6px); } .dis-cabeza h1 { font-size: min(9.4vw, 5.6svh); } .dis .pendientes { margin-top: 10px; padding: 5px 13px 6px 6px; font-size: 15.5px; }
+  .dis-mapa { inset: 150px 4px 96px; } .dis-campo { inset: 120px 10px 322px; }
+  .dis-ayuda { bottom: 92px; font-size: 15px; }
+  .dis-tarjeta { right: 12px; left: 12px; bottom: 82px; width: auto; padding: 17px 20px 23px; border-radius: 22px; } .dis-tarjeta h2 { font-size: 27px; margin: 3px 0 7px; } .dis-tarjeta p { font-size: 16px; } .dis-tarjeta .acciones { margin-top: 14px; gap: 10px 18px; } .dis-tarjeta .tecla { min-height: 50px; padding: 0 18px; font-size: 16px; }
+  .dis-mandos { left: 14px; right: 14px; bottom: 20px; } .dis-mandos .tecla { flex: 1; min-height: 46px; padding: 0 8px; }
+  .dis-panel { left: 12px; width: calc(100vw - 24px); bottom: 82px; max-height: calc(100svh - 160px); }
+  .dis-fin { left: 20px; right: 20px; bottom: 92px; width: auto; } .dis-fin h2 { font-size: 40px; }
+  .sin-3d .dis-mundo { grid-template-columns: 1fr; } .sin-3d .dis-panel[hidden], .sin-3d .dis-mapa { grid-column: 1; grid-row: auto; }
+}
+@media (min-width: 701px) and (max-aspect-ratio: 17/20) { .dis-cabeza h1 { font-size: 56px; } .dis-tarjeta { right: 40px; left: auto; width: 460px; bottom: 100px; } .dis-tarjeta h2 { font-size: 38px; } .dis-tarjeta p { font-size: 19px; } .dis-panel { left: 40px; width: 480px; bottom: 100px; } .dis-mandos { left: 40px; right: auto; bottom: 34px; } .dis-mandos .tecla { min-width: 150px; min-height: 54px; } }
+@media (max-height: 520px) and (min-aspect-ratio: 17/20) { .dis-mundo { min-height: 0; } .dis-cabeza { top: 62px; } .dis-cabeza h1 { font-size: 25px; } .dis .pendientes { margin-top: 8px; font-size: 14.5px; } .dis-mandos { bottom: 14px; } .dis-ayuda { bottom: 16px; font-size: 14.5px; } .dis-tarjeta { bottom: 14px; width: 320px; padding: 13px 18px 19px; } .dis-tarjeta h2 { font-size: 24px; margin: 2px 0 5px; } .dis-tarjeta p { font-size: 15px; } .dis-tarjeta .acciones { margin-top: 10px; } .dis-panel { bottom: 70px; max-height: calc(100svh - 84px); } .dis-fin { bottom: 14px; width: 320px; } .dis-fin h2 { font-size: 30px; } .dis-fin p { margin: 6px 0 10px; font-size: 16px; } }
+@media (min-width: 1700px) and (min-height: 860px) { .dis-tarjeta { width: 500px; padding: 30px 32px 36px; } .dis-tarjeta h2 { font-size: 44px; } .dis-ayuda { font-size: 19px; } .dis .pendientes { font-size: 20px; } .dis-panel { width: 520px; } .dis-mandos .tecla { font-size: 19px; min-height: 54px; } }

@@ -1,0 +1,34 @@
+---
+import Marca from './Marca.astro';
+import { SOLUCIONES } from '../contenido/soluciones';
+const enlaces = [['#distrito', 'Distrito'], ['#conceptos', 'Demos'], ['#equipo', 'Equipo']];
+---
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="cabecera" data-cabecera>
+  <a class="marca" href="#inicio" aria-label="Yupeed, ir al inicio"><Marca /></a>
+  <nav class="principal" aria-label="Principal">
+    <button type="button" class="enlace" data-abre-menu aria-expanded="false" aria-controls="menu">
+      <span class="ancho">Soluciones</span><span class="angosto">Menú</span>
+    </button>
+    {enlaces.map(([h, t]) => <a class="enlace ancho" href={h}>{t}</a>)}
+    <a class="tecla tecla--chica" href="#cotizar">Cotizar</a>
+  </nav>
+</header>
+<div class="menu" id="menu" hidden>
+  <div class="menu__caja">
+    <p class="menu__guia" id="menu-guia">Elige una solución o entra directo a su demo.</p>
+    <ul class="menu__lista" aria-labelledby="menu-guia">
+      {SOLUCIONES.map((s) => (
+        <li>
+          <a href={`#${s.id}`} data-solucion={s.id}><strong>{s.nombre}</strong><span>{s.linea}</span></a>
+          <a class="menu__demo" href={`#${s.id}/demo`} data-solucion={s.id} aria-label={`Demo de ${s.nombre}`}>Demo</a>
+        </li>
+      ))}
+    </ul>
+    <div class="menu__pie">
+      <div class="menu__enlaces angosto">{enlaces.map(([h, t]) => <a class="enlace" href={h}>{t}</a>)}</div>
+      <button type="button" class="interruptor" data-movimiento aria-pressed="true"><i aria-hidden="true"></i><span>Animaciones encendidas</span></button>
+      <button type="button" class="enlace" data-cierra-menu>Cerrar</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+await va('ciudad'); await en('distrito',.2,70); await foto('a-dis');
+await en('conceptos',.12,10); await foto('b0',{pausa:60}); await tick(14); await foto('b1',{pausa:60}); await tick(16); await foto('b2',{pausa:60}); await tick(16); await foto('b3',{pausa:60}); await tick(50); await foto('b4');
+await en('conceptos',.62,12); await foto('b5',{pausa:60}); await tick(80); await foto('b6');
+await en('equipo',.05,70); await foto('c1'); await clic('[data-persona]',0); await tick(40); await foto('c2'); await en('equipo',1,80); await foto('c3');
+await en('final',0,80); await foto('d1'); await p.evaluate(()=>document.querySelector('#empezar [data-cta]').focus()); await tick(40); await foto('d2');

@@ -1,0 +1,100 @@
+---
+import { RUBROS } from '../contenido/rubros';
+const r = RUBROS[0];
+const pasos = [
+  { t: 'Llega un mensaje', d: 'A cualquier hora y por el canal que ya usan tus clientes.' },
+  { t: 'Zip saca los datos', d: 'Separa lo que importa: qué quieren, para cuándo y para cuántos. Si falta algo, lo pregunta.' },
+  { t: 'Revisa tu agenda', d: 'Busca el espacio libre en el mismo lugar donde hoy anotas todo.' },
+  { t: 'Responde y separa', d: 'El cliente recibe su confirmación y ese espacio deja de estar disponible.' },
+  { t: 'Avisa a tu equipo', d: 'Quien atiende sabe qué preparar. Y si el pedido es raro, se lo pasa a una persona.' },
+];
+---
+<div class="vista" id="vista-automatizaciones" data-vista="automatizaciones" hidden>
+  <section class="ap-entrada" id="automatizaciones" aria-labelledby="t-auto">
+    <div class="ap-entrada__titulo"><h1 id="t-auto" tabindex="-1">Automa&shy;tizaciones</h1></div>
+    <div class="ap-entrada__texto capa">
+      <p class="entradilla">Lo que haces igual todos los días, que salga solo. Lo que necesita criterio, que te llegue a ti.</p>
+      <fieldset class="rubro">
+        <legend>Cuéntamelo con el ejemplo de</legend>
+        <div class="opciones">
+          {RUBROS.map((x, i) => <label class="opcion"><input type="radio" name="rubro" value={x.id} checked={i === 0} /><span>{x.nombre}</span></label>)}
+        </div>
+      </fieldset>
+      <p class="aviso">Es una simulación con datos de ejemplo.</p>
+    </div>
+    <img class="respaldo respaldo--auto" src="/img/s-automatizaciones.webp" alt="" width="360" height="360" loading="lazy" />
+  </section>
+
+  <section class="ap-pasos" id="como-funciona" aria-label="Cómo funciona, paso a paso">
+    <ol data-pasos>
+      {pasos.map((p, i) => (
+        <li class="paso"><div class="paso__caja capa"><span class="paso__n" aria-hidden="true">{i + 1}</span><h2>{p.t}</h2><p>{p.d}</p><p class="paso__dato" data-paso-dato={i}></p></div></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="ap-negocio" id="ejemplo" aria-labelledby="t-negocio">
+    <div class="ap-negocio__caja capa">
+      <h2 id="t-negocio" tabindex="-1">Un día en <span data-negocio>{r.negocio}</span></h2>
+      <fieldset class="horas-dia">
+        <legend class="oculto">Elige un momento del día</legend>
+        <div class="reloj" data-momentos>
+          {r.momentos.map((m, i) => <label><input type="radio" name="momento" value={i} checked={i === 2} /><span data-momento-hora={i}>{m.hora}</span></label>)}
+        </div>
+      </fieldset>
+      <div class="momento" aria-live="polite"><h3 data-momento-titulo>{r.momentos[2].titulo}</h3><p data-momento-texto>{r.momentos[2].texto}</p></div>
+    </div>
+  </section>
+
+  <section class="ap-demo" id="demo" aria-labelledby="t-demo">
+    <div class="ap-demo__caja capa">
+      <header class="ap-demo__cabeza">
+        <h2 id="t-demo" tabindex="-1">Arma el tuyo y ponlo a prueba</h2>
+        <p class="globo globo--demo" data-reto aria-live="polite">Así como está, el cliente se queda esperando. ¿Qué paso le falta?</p>
+      </header>
+      <div class="banco" data-banco>
+        <div class="banco__flujo">
+          <fieldset class="prueba"><legend>Mensaje de prueba</legend><div class="opciones" data-casos></div></fieldset>
+          <ol class="flujo" data-flujo aria-label="Tu flujo, en orden"></ol>
+          <div class="bandeja"><p id="bandeja-t">Agrega un paso</p><div class="bandeja__lista" data-bandeja role="group" aria-labelledby="bandeja-t"></div></div>
+          <div class="acciones"><button type="button" class="tecla" data-correr>Ponerlo a prueba</button><button type="button" class="enlace-texto" data-reiniciar>Volver a empezar</button></div>
+        </div>
+        <div class="banco__salida">
+          <div class="mini" data-mini hidden aria-hidden="true"><span data-mini-t></span><i></i></div>
+          <div class="telefono" aria-label="Lo que ve tu cliente"><div class="telefono__cabeza"><i aria-hidden="true"></i><div><b>Tu negocio</b><span data-estado-chat>en línea</span></div></div><div class="telefono__chat" data-chat aria-live="polite"></div></div>
+          <div class="equipo"><p class="equipo__t">Lo que ve tu equipo</p><div data-equipo aria-live="polite"><p class="equipo__nada">Nada todavía.</p></div></div>
+        </div>
+      </div>
+      <div class="resultado" data-resultado hidden>
+        <div class="resultado__texto" role="status"><h3 data-res-titulo></h3><p data-res-texto></p></div>
+        <figure class="carriles" data-carriles></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="ap-tiempo" id="tu-tiempo" aria-labelledby="t-tiempo">
+    <div class="ap-tiempo__caja">
+      <div class="ap-tiempo__lado">
+        <h2 id="t-tiempo" tabindex="-1">¿Cuánto tiempo se te va hoy en esto?</h2>
+        <div class="controles">
+          <label>Mensajes al día <output data-o="mensajes">12</output><input type="range" name="mensajes" min="1" max="40" value="12" /></label>
+          <label>Minutos por mensaje <output data-o="minutos">3</output><input type="range" name="minutos" min="1" max="10" value="3" /></label>
+          <label>Días que abres al mes <output data-o="dias">26</output><input type="range" name="dias" min="8" max="30" value="26" /></label>
+        </div>
+      </div>
+      <figure class="muro">
+        <figcaption><strong data-horas aria-live="polite">15 h 36 min</strong> <span data-jornadas></span></figcaption>
+        <div class="muro__rejilla" data-muro role="img" aria-label=""></div>
+        <p class="muro__pie"><span data-cuenta></span> Cada tecla es una hora; cada columna, una jornada de 8 horas. Es tu tiempo de hoy: el ahorro lo medimos contigo cuando el flujo esté funcionando.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ap-fin" id="cierre" aria-labelledby="t-fin">
+    <div class="ap-fin__caja capa">
+      <h2 id="t-fin">¿Qué repites todos los días?</h2>
+      <p>Cuéntaselo a Zip. Automatizaciones ya va marcado.</p>
+      <div class="acciones"><a class="tecla" data-cta href="#cotizar/automatizaciones">Cotizar automatizaciones</a><a class="tecla tecla--linea" href="#soluciones">Elegir otra solución</a></div>
+    </div>
+  </section>
+</div>

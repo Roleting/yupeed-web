@@ -1,0 +1,56 @@
+---
+import { NEGOCIOS, OBJETIVOS } from '../contenido/cotizador';
+import { SOLUCIONES } from '../contenido/soluciones';
+---
+<div class="vista" id="vista-cotizar" data-vista="cotizar" hidden>
+  <section class="cotizar" id="cotizar" aria-labelledby="t-cotizar">
+    <h1 id="t-cotizar" class="oculto" tabindex="-1">Cotizar un proyecto con Yupeed</h1>
+    <img class="respaldo respaldo--cotizar" src="/img/zip.webp" alt="" width="420" height="420" loading="lazy" />
+    <p class="globo capa" data-globo aria-live="polite">Empecemos por lo que más te pesa.</p>
+    <form class="preguntas capa" data-cotizador novalidate>
+      <div class="avance" role="group" aria-label="Avance"><ol data-avance>{['Objetivo', 'Negocio', 'Contacto', 'Resumen'].map((t, i) => <li><button type="button" data-ir={i} disabled={i > 0} aria-current={i === 0 ? 'step' : undefined}><span class="oculto">Paso {i + 1}: </span>{t}</button></li>)}</ol></div>
+
+      <fieldset class="pregunta" data-paso="0">
+        <legend><h2 tabindex="-1">¿Qué quieres mejorar?</h2></legend>
+        <p class="ayuda" data-origen>Puedes elegir más de una.</p>
+        <div class="marcados" data-marcados hidden></div>
+        <div class="respuestas">{OBJETIVOS.map((t) => <label class="respuesta"><input type="checkbox" name="objetivo" value={t} /><span>{t}</span></label>)}</div>
+        <details class="mas" data-servicios><summary>Elegir servicios concretos <small>opcional</small></summary><div class="respuestas respuestas--chicas">{SOLUCIONES.map((s) => <label class="respuesta"><input type="checkbox" name="servicio" value={s.id} /><span>{s.nombre}</span></label>)}</div></details>
+        <p class="error" data-error role="alert"></p>
+      </fieldset>
+
+      <fieldset class="pregunta" data-paso="1" hidden>
+        <legend><h2 tabindex="-1">¿Qué tipo de negocio tienes?</h2></legend>
+        <div class="respuestas">{NEGOCIOS.map((t) => <label class="respuesta"><input type="radio" name="negocio" value={t} /><span>{t}</span></label>)}</div>
+        <div class="campo" data-otro hidden><label for="c-otro">¿Cuál es tu negocio?</label><input id="c-otro" name="otro" maxlength="60" /></div>
+        <details class="mas"><summary>Cómo trabajas hoy, presupuesto y plazo <small>opcional</small></summary>
+          <div class="campo"><label for="c-hoy">¿Cómo lo haces hoy?</label><textarea id="c-hoy" name="hoy" rows="2" maxlength="400" placeholder="Por ejemplo: anoto los pedidos en un cuaderno"></textarea></div>
+          <div class="dos"><div class="campo"><label for="c-pre">Presupuesto orientativo (S/)</label><input id="c-pre" name="presupuesto" maxlength="40" /></div><div class="campo"><label for="c-plazo">¿Para cuándo lo necesitas?</label><input id="c-plazo" name="plazo" maxlength="40" /></div></div>
+        </details>
+        <p class="error" data-error role="alert"></p>
+      </fieldset>
+
+      <fieldset class="pregunta" data-paso="2" hidden>
+        <legend><h2 tabindex="-1">¿Cómo te contactamos?</h2></legend>
+        <div class="campo"><label for="c-nombre">Tu nombre</label><input id="c-nombre" name="nombre" autocomplete="name" maxlength="60" /></div>
+        <div class="campo"><label for="c-contacto">Tu celular o correo</label><input id="c-contacto" name="contacto" autocomplete="tel" maxlength="80" /></div>
+        <details class="mas"><summary>Nombre del negocio y más detalles <small>opcional</small></summary>
+          <div class="campo"><label for="c-empresa">Nombre del negocio</label><input id="c-empresa" name="empresa" autocomplete="organization" maxlength="80" /></div>
+          <div class="campo"><label for="c-detalle">Cuéntanos un poco más</label><textarea id="c-detalle" name="detalle" rows="3" maxlength="800"></textarea></div>
+        </details>
+        <p class="ayuda">Tus datos se quedan en esta pantalla hasta que tú los copies.</p>
+        <p class="error" data-error role="alert"></p>
+      </fieldset>
+
+      <fieldset class="pregunta" data-paso="3" hidden>
+        <legend><h2 tabindex="-1">Tu consulta está lista</h2></legend>
+        <dl class="resumen" data-resumen></dl>
+        <div class="campo"><label for="c-texto">Así quedaría el mensaje. Puedes cambiarlo.</label><textarea id="c-texto" name="texto" rows="6"></textarea></div>
+        <div class="choque" data-choque role="status" hidden><p>Cambiaste respuestas después de escribir este mensaje.</p><div class="acciones"><button type="button" class="tecla tecla--chica" data-actualiza>Actualizar el mensaje</button><button type="button" class="enlace-texto" data-conserva>Dejar el mío</button></div></div>
+        <p class="ayuda" data-estado role="status">Todavía no se envía nada. Cópiala y mándala por el chat donde ya hablas con Yupeed.</p>
+      </fieldset>
+
+      <div class="preguntas__pie"><button type="button" class="enlace-texto" data-atras hidden>Volver</button><button type="submit" class="tecla tecla--oscura" data-sigue>Continuar</button></div>
+    </form>
+  </section>
+</div>

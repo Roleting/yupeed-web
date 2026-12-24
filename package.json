@@ -1,0 +1,23 @@
+{
+  "name": "yupeed-v3",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "un-archivo": "astro build && node tools/un-archivo.mjs",
+    "test": "esbuild pruebas/*.test.ts src/espacios/*/*.test.ts --bundle --platform=node --format=esm --outdir=banco/dist/pruebas --out-extension:.js=.mjs --loader:.css=empty --log-level=warning && node --test \"banco/dist/pruebas/**/*.mjs\""
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "axe-core": "^4.10.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

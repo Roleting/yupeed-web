@@ -1,0 +1,125 @@
+---
+import './estilo.css';
+import { CASOS, PASOS } from './contenido';
+import { DOCS, MAX_MENSAJES } from './logica';
+const LIT = new Set(CASOS.map((c) => c.ventana[1] * 3 + c.ventana[0]));
+---
+<div class="vista esp ia" id="vista-ia" data-vista="ia" data-luz="oscuro" hidden>
+  <section class="ia-entrada" data-ancla="ia" data-tramo="entrada" data-luz="oscuro" aria-labelledby="t-ia">
+    <h1 class="esp-titulo" id="t-ia" tabindex="-1"><span>Inteligencia</span> <span>artificial</span></h1>
+    <div class="ia-orilla capa">
+      <p class="entradilla">Un asistente que contesta con los documentos de tu negocio y dice de dónde sacó cada respuesta. Si no lo sabe, llama a una persona.</p>
+      <div class="ia-juego">
+        <button type="button" class="tecla" data-soltar>Soltar una pregunta</button>
+        <p data-juego aria-live="polite">O toca el agua. Donde dos ondas se cruzan, las teclas se encienden.</p>
+      </div>
+    </div>
+    <div class="ia-entrada__hueco" data-hueco="entrada"><img class="respaldo" src="/img/s-ia.webp" alt="" width="360" height="360" loading="lazy" /></div>
+  </section>
+
+  <section class="ia-pasos" data-ancla="como-funciona" data-tramo="pasos" data-luz="oscuro" aria-label="Cómo funciona, paso a paso">
+    <div class="esp-fijo ia-pasos__fijo" data-fijo>
+      <ol class="ia-pasos__lista" data-pasos>
+        <li class="ia-paso ia-paso--0" data-paso="0">
+          <h2 tabindex="-1">{PASOS[0].t}</h2><p>{PASOS[0].d}</p>
+          <div class="ia-dibujo" aria-hidden="true"><span class="ia-d-msj">¿Hasta qué hora atienden el sábado?</span></div>
+        </li>
+        <li class="ia-paso ia-paso--1" data-paso="1">
+          <h2>{PASOS[1].t}</h2><p>{PASOS[1].d}</p>
+          <div class="ia-dibujo ia-dibujo--docs" aria-hidden="true">{DOCS.map((d) => <span class={`ia-d-hoja${d.id === 'horario' ? ' sabe' : ''}`}>{d.nombre}</span>)}</div>
+        </li>
+        <li class="ia-paso ia-paso--2" data-paso="2">
+          <h2>{PASOS[2].t}</h2><p>{PASOS[2].d}</p>
+          <div class="ia-dibujo" aria-hidden="true"><span class="ia-d-doc"><b>Horario y dirección</b><i>Lunes a viernes: 10 a. m. a 8 p. m.</i><i class="usa">Sábados: 10 a. m. a 6 p. m.</i><i>Domingos: cerrado</i></span></div>
+        </li>
+        <li class="ia-paso ia-paso--3" data-paso="3">
+          <h2>{PASOS[3].t}</h2><p>{PASOS[3].d}</p>
+          <div class="ia-dibujo" aria-hidden="true"><span class="ia-d-msj ia-d-msj--zip"><b>Hasta las 6 p. m.</b> Horario y dirección, línea 2</span></div>
+        </li>
+        <li class="ia-paso ia-paso--4" data-paso="4">
+          <h2>{PASOS[4].t}</h2><p>{PASOS[4].d}</p>
+          <div class="ia-dibujo" aria-hidden="true"><span class="ia-d-msj">¿Me hacen un descuento?</span><span class="ia-d-pers"><svg viewBox="0 0 32 32"><rect x="9" y="4" width="14" height="13" rx="5"/><path d="M4 29c0-7 4-10 12-10s12 3 12 10z"/></svg>Te avisa a ti</span></div>
+        </li>
+      </ol>
+      {[0, 1, 2, 3, 4].map((i) => <div class={`ia-hueco ia-hueco--${i}`} data-hueco={`paso${i}`}></div>)}
+    </div>
+  </section>
+
+  <section class="ia-ejemplo" data-ancla="ejemplo" data-tramo="ejemplo" data-luz="oscuro" aria-labelledby="t-ia-ej">
+    <div class="esp-fijo ia-ejemplo__fijo" data-fijo>
+      <div class="ia-ejemplo__hueco" data-hueco="ejemplo">
+        <div class="ia-fachada" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i class={LIT.has(i) ? 'luz' : ''} data-vidrio={i}></i>)}</div>
+      </div>
+      <div class="ia-ejemplo__texto capa">
+        <p class="ia-hora">11:20 p. m.</p>
+        <h2 id="t-ia-ej" tabindex="-1">La oficina cerró. Cinco personas siguen preguntando.</h2>
+        <p class="ia-guia">Una inmobiliaria de ejemplo. Cada ventana encendida es alguien que escribe. Elige una.</p>
+        <div class="ia-timbres" role="group" aria-label="Quién escribe" data-timbres>
+          {CASOS.map((c, i) => <button type="button" data-caso={i} aria-pressed="false" title={c.quien}><i class="ia-mini" aria-hidden="true">{Array.from({ length: 12 }, (_, k) => <b class={k === c.ventana[1] * 3 + c.ventana[0] ? 'es' : ''}></b>)}</i>{c.corta}</button>)}
+        </div>
+        <div class="ia-charla" data-charla aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ia-demo" data-ancla="demo" data-tramo="demo" data-luz="oscuro" data-guarda-vuelve aria-labelledby="t-ia-demo">
+    <div class="capa">
+      <header class="ia-demo__cabeza">
+        <h2 id="t-ia-demo" tabindex="-1">Pregúntale y mira de dónde sale la respuesta</h2>
+        <div class="ia-demo__hueco" data-hueco="demo"></div>
+        <p class="ia-demo__nota">Una tienda de bicicletas de ejemplo. Apaga un documento o cambia un número: las respuestas cambian con él.</p>
+      </header>
+      <div class="ia-mesa" data-mesa>
+        <div class="ia-docs" data-docs data-puede-salir role="group" aria-label="Documentos de la tienda"></div>
+        <div class="ia-chat">
+          <div class="ia-chat__cabeza"><i aria-hidden="true"></i><p><b>Asistente de la tienda</b><span data-lee></span></p><button type="button" class="ia-reinicia" data-reinicia>Reiniciar</button></div>
+          <div class="ia-mensajes" data-rollo role="log" aria-live="polite" aria-label="Conversación" tabindex="0"><ol data-mensajes></ol></div>
+          <div class="ia-sugeridas" data-sugeridas data-puede-salir role="group" aria-label="Preguntas sugeridas"></div>
+          <form class="ia-campo" data-campo>
+            <label class="oculto" for="ia-pregunta">Escribe tu pregunta</label>
+            <input id="ia-pregunta" type="text" maxlength="140" autocomplete="off" placeholder="Escribe tu pregunta" enterkeyhint="send" />
+            <button type="submit" class="tecla tecla--chica">Preguntar</button>
+          </form>
+          <p class="ia-aviso" data-aviso role="status"></p>
+        </div>
+      </div>
+      <p class="ia-demo__regla">Esta demo usa reglas sencillas; el asistente real se prepara con tus documentos. Se guardan tus últimas {MAX_MENSAJES} preguntas y las respuestas se vuelven a buscar cada vez que cambias un documento.</p>
+    </div>
+  </section>
+
+  <section class="ia-grafico" data-ancla="grafico" data-tramo="grafico" data-tapa="lavanda" data-guarda-vuelve aria-labelledby="t-ia-gr">
+    <div class="ia-grafico__cabeza">
+      <div>
+        <h2 id="t-ia-gr" tabindex="-1">Qué respondió sola y qué pasó a una persona</h2>
+        <p class="ia-muestra" data-es-muestra>Todavía no preguntaste nada: estas son de muestra. <a href="#ia/demo">Hacer mis preguntas</a></p>
+      </div>
+      <div class="ia-conclusion" data-conclusion>
+        <p class="ia-conclusion__n"><strong data-g-n></strong> <span data-g-t></span></p>
+        <p class="ia-conclusion__t" data-g-conclusion role="status"></p>
+        <div data-g-accion></div>
+      </div>
+    </div>
+    <div class="ia-mar">
+      <div class="ia-mar__piezas" data-piezas aria-hidden="true"></div>
+      <div class="ia-mar__fila" aria-hidden="true">
+        {DOCS.map((d, i) => <div class="ia-balsa" data-balsa={d.id} style={`--c:${i}`}><span>{d.corto}</span></div>)}
+        <div class="ia-balsa ia-balsa--muelle" style="--c:5"><span>Una persona</span></div>
+      </div>
+      <div class="ia-mar__teclas" aria-hidden="true">{Array.from({ length: 88 }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
+      <div class="ia-lector" data-lector>
+        <button type="button" class="ia-pasa" data-antes aria-label="Pregunta anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+        <div aria-live="polite" class="ia-lector__t"><p class="ia-lector__n" data-l-n></p><p class="ia-lector__q" data-l-q></p><p class="ia-lector__r" data-l-r></p></div>
+        <button type="button" class="ia-pasa" data-despues aria-label="Pregunta siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="esp-fin ia-fin" data-ancla="cierre" data-tramo="cierre" data-luz="oscuro" data-guarda-vuelve aria-labelledby="t-ia-fin">
+    <div class="capa">
+      <h2 id="t-ia-fin" tabindex="-1"><span>Tus documentos</span> <span>lo mantienen</span> <span>a flote</span></h2>
+      <p>Empieza con lo que ya tienes escrito: precios, horario, políticas. Zip te ayuda a ver qué falta.</p>
+      <div class="acciones"><a class="tecla" data-cta href="#cotizar/ia">Cotizar mi asistente</a><a class="tecla tecla--linea" href="#soluciones">Elegir otra solución</a></div>
+    </div>
+    <div data-hueco="cierre"><img class="respaldo" src="/img/zip-feliz.webp" alt="" width="360" height="360" loading="lazy" /></div>
+  </section>
+</div>

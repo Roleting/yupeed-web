@@ -1,0 +1,143 @@
+---
+import './estilo.css';
+import { CHAT, ETIQUETA, LADOS, PASOS } from './contenido';
+import { CATALOGO, datosDe, EJEMPLO, ENVIO, GRATIS_DESDE } from './logica';
+const mayus = (t: string) => t[0].toUpperCase() + t.slice(1);
+const barras = [3, 1, 2, 1, 4, 2, 1, 3, 1, 1, 2, 4, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 4, 1, 2, 1, 3, 2];
+---
+<div class="vista esp comercio" id="vista-comercio" data-vista="comercio" data-luz="lavanda" hidden>
+  <section class="comercio-entrada" data-ancla="comercio" data-tramo="entrada" data-luz="lavanda" data-arrastra aria-labelledby="t-comercio">
+    <div class="comercio-entrada__hueco" data-hueco="entrada"></div>
+    <div class="comercio-plano" data-plano>
+      {CATALOGO.map((p) => <button type="button" data-plano-id={p.id}><img data-foto={p.id} alt="" width="150" height="150" /><span>{p.nombre}</span></button>)}
+    </div>
+    <div class="comercio-entrada__base">
+      <h1 class="esp-titulo" id="t-comercio" tabindex="-1">Comercio <br />electrónico</h1>
+      <div class="comercio-entrada__texto capa">
+        <p class="entradilla">Tu tienda toma el pedido completo: producto, talla, pago y envío.</p>
+        <p class="comercio-lleva" data-lleva aria-live="polite">Arrastra el estante y toca lo que quieras llevar.</p>
+        <div class="comercio-mandos">
+          <button type="button" class="tecla tecla--oscura comercio-flecha" data-corre="-1" aria-label="Correr el estante hacia la izquierda"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg></button>
+          <button type="button" class="tecla tecla--oscura comercio-flecha" data-corre="1" aria-label="Correr el estante hacia la derecha"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></button>
+          <button type="button" class="tecla tecla--linea" data-elige>Que elija Zip</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comercio-pasos" data-ancla="como-funciona" data-tramo="pasos" data-luz="lavanda" aria-labelledby="t-comercio-guia">
+    <div class="esp-fijo comercio-pasos__fijo" data-fijo>
+      <div class="guia capa" data-guia>
+        <header class="guia__cabeza"><h2 id="t-comercio-guia" tabindex="-1">Guía de envío</h2><p>De tu estante a su puerta</p></header>
+        <ol class="guia__lineas">
+          {PASOS.map((p, i) => <li data-paso={i}><span class="guia__rotulo">{p.rotulo}</span><b class="guia__valor"><span data-valor={i}>{p.valor}</span></b><p class="guia__nota" data-nota={i}>{p.nota}</p><em class="sello" data-sello={i}>{p.sello}</em></li>)}
+        </ol>
+        <div class="guia__pie" aria-hidden="true"><span class="barras">{barras.map((b) => <i style={`--b:${b}`}></i>)}</span></div>
+        <strong class="guia__final" data-final>Entregado</strong>
+      </div>
+      <div class="comercio-pasos__hueco" data-hueco="pasos"><img class="respaldo" src="/img/s-comercio.webp" alt="" width="360" height="360" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="comercio-ejemplo" data-ancla="ejemplo" data-tramo="ejemplo" data-luz="lavanda" aria-labelledby="t-comercio-ej">
+    <div class="esp-fijo comercio-ejemplo__fijo" data-fijo>
+      <div class="comercio-ejemplo__cuenta capa">
+        <h2 id="t-comercio-ej" tabindex="-1">Vender un polo talla M</h2>
+        <p class="comercio-ejemplo__n" aria-hidden="true"><b data-cuenta>10</b> <span data-cuenta-t>mensajes</span></p>
+      </div>
+      <div class="comercio-ejemplo__hueco" data-hueco="ejemplo"></div>
+      <div class="charla-plana" data-charla>
+        <ol>{CHAT.map(([a, b]) => <><li>{a}</li><li>{b}</li></>)}</ol>
+        <div class="charla-plana__caja"><b>Un solo pedido</b><ul>{ETIQUETA.map((t) => <li>{t}</li>)}</ul></div>
+      </div>
+      <div class="comercio-ejemplo__mando capa">
+        <div class="vaiven" data-ui>
+          <button type="button" data-lado="0" aria-pressed="true">Por chat</button>
+          <input type="range" min="0" max="100" value="0" step="1" data-vaiven aria-label="Mismo pedido: a la izquierda por chat, a la derecha por tu tienda" />
+          <button type="button" data-lado="1" aria-pressed="false">Por tu tienda</button>
+        </div>
+        <p data-dice-ej aria-live="polite">{LADOS[0]}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="comercio-demo" data-ancla="demo" data-tramo="demo" data-luz="lavanda" data-guarda-vuelve aria-labelledby="t-comercio-demo">
+    <div class="capa comercio-demo__caja">
+      <header class="comercio-demo__cabeza">
+        <h2 id="t-comercio-demo" tabindex="-1">Llena la bolsa y sale el pedido</h2>
+        <p>Una tienda de muestra. Toca una talla o un color para meterlo a la bolsa.</p>
+      </header>
+      <div class="mueble">
+        <ul class="mueble__tablas" data-estante>
+          {CATALOGO.map((p) => (
+            <li class="articulo" data-producto={p.id}>
+              <div class="articulo__foto" aria-hidden="true"><img data-foto={p.id} alt="" /></div>
+              <div class="articulo__riel">
+                <h3>{p.nombre} <span>S/ {p.precio}</span></h3>
+                <div class="articulo__opciones">
+                  {p.opciones.map((o) => <button type="button" data-sku={`${p.id}/${o.id}`} data-n={p.opciones.length}><span class="oculto">{p.nombre}, {p.que} </span><b>{mayus(o.uno)}</b> <small data-hay>{o.hay ? `hay ${o.hay}` : 'no hay'}</small><span class="oculto" data-ya></span></button>)}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="mueble__pie">
+          <button type="button" class="tecla tecla--oscura" data-otro>Que entre otro cliente</button>
+          <button type="button" class="enlace-texto" data-repone>Reponer estantes</button>
+          <p>Reglas de esta tienda: el envío cuesta S/ {ENVIO} y es gratis desde S/ {GRATIS_DESDE}. El efectivo solo vale si lo recogen. La bolsa no aparta: si otro compra primero, se lo lleva.</p>
+        </div>
+      </div>
+      <div class="bolsa">
+        <div class="bolsa__zip"><p class="globo" data-dice aria-live="polite">Mi bolsa está vacía. Toca algo del estante.</p><div class="bolsa__hueco" data-hueco="demo"><img class="respaldo" src="/img/s-comercio.webp" alt="" width="200" height="200" loading="lazy" /></div></div>
+        <form class="bolsa__panel" data-pedido novalidate aria-labelledby="t-bolsa">
+          <h3 id="t-bolsa" tabindex="-1">Tu bolsa</h3>
+          <ul class="bolsa__lineas" data-lineas></ul>
+          <fieldset data-campo="entrega"><legend>¿Cómo lo reciben?</legend>
+            <div class="bolsa__opciones"><label><input type="radio" name="entrega" value="envio" /><span>Envío</span></label><label><input type="radio" name="entrega" value="recojo" /><span>Recojo en tienda</span></label></div>
+          </fieldset>
+          <div class="bolsa__campo" data-campo="direccion" hidden><label for="co-direccion">Dirección de entrega</label><input id="co-direccion" name="direccion" type="text" autocomplete="off" maxlength="60" placeholder="Jr. Las Flores 120" /></div>
+          <fieldset data-campo="pago"><legend>¿Cómo pagan?</legend>
+            <div class="bolsa__opciones"><label><input type="radio" name="pago" value="billetera" /><span>Billetera digital</span></label><label><input type="radio" name="pago" value="tarjeta" /><span>Tarjeta</span></label><label><input type="radio" name="pago" value="efectivo" /><span>Efectivo al recoger</span></label></div>
+          </fieldset>
+          <div class="bolsa__dos">
+            <div class="bolsa__campo" data-campo="nombre"><label for="co-nombre">Quién recibe</label><input id="co-nombre" name="nombre" type="text" autocomplete="off" maxlength="40" placeholder="Rosa" /></div>
+            <div class="bolsa__campo" data-campo="celular"><label for="co-celular">Celular</label><input id="co-celular" name="celular" type="tel" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="900 000 000" /></div>
+          </div>
+          <dl class="bolsa__cuenta" data-totales></dl>
+          <p class="bolsa__aviso" data-aviso role="status"></p>
+          <button type="submit" class="tecla" data-confirma>Confirmar pedido</button>
+          <button type="button" class="enlace-texto" data-rellena>Llenar con datos de muestra</button>
+        </form>
+      </div>
+      <div class="impresora">
+        <div class="impresora__boca"><h3 id="t-equipo" tabindex="-1">Lo que recibe tu equipo</h3><p data-impresora>El pedido sale impreso aquí, listo para preparar.</p></div>
+        <ol class="impresora__papeles" data-boletas aria-labelledby="t-equipo"></ol>
+      </div>
+      <p class="comercio-demo__nota">Es una simulación: nada se cobra ni se envía, y lo que escribas no sale de esta página.</p>
+    </div>
+    <div class="comercio-aviso" data-flota data-ui hidden><span aria-hidden="true"></span><button type="button" class="tecla tecla--chica">Ver la bolsa</button></div>
+  </section>
+
+  <section class="comercio-hilos" data-ancla="grafico" data-tramo="grafico" data-tapa="blanco" data-guarda-vuelve aria-labelledby="t-comercio-hilos">
+    <div class="comercio-hilos__cabeza">
+      <h2 id="t-comercio-hilos" tabindex="-1">Del catálogo al pedido</h2>
+      <div class="comercio-hilos__suma"><p role="status"><strong data-suma>10</strong> <span data-suma-t>preguntas que nadie hizo</span></p><p class="comercio-hilos__regla">Regla de la cuenta: cada dato que el pedido ya trae es una pregunta menos por chat.</p></div>
+    </div>
+    <div class="metro" data-metro role="group" aria-label="Pedidos de la demo"></div>
+    <p class="comercio-hilos__muestra" data-muestra>Todavía no hiciste pedidos. Este es uno de muestra. <a href="#comercio/demo">Hacer el mío</a></p>
+    <div class="hilos" data-hilos>
+      <div class="hilos__col hilos__col--datos"><h3>El pedido ya trae</h3><ul data-datos>{datosDe(EJEMPLO).map((d) => <li><span>{d.dato}</span><b>{d.valor}</b></li>)}</ul><p class="comercio-hilos__lee" data-lee aria-live="polite">Toca un dato para seguir su hilo.</p></div>
+      <svg class="hilos__svg" data-svg aria-hidden="true"></svg>
+      <div class="hilos__col hilos__col--preguntas"><div data-preguntas><h3>Tu cliente no tuvo que preguntar</h3><ul>{datosDe(EJEMPLO).filter((d) => d.quien === 'cliente').map((d) => <li>{d.pregunta}</li>)}</ul><h3>Tú no tuviste que pedir</h3><ul>{datosDe(EJEMPLO).filter((d) => d.quien === 'tienda').map((d) => <li>{d.pregunta}</li>)}</ul></div></div>
+    </div>
+  </section>
+
+  <section class="esp-fin comercio-fin" data-ancla="cierre" data-tramo="cierre" data-luz="lavanda" data-guarda-vuelve aria-labelledby="t-comercio-fin">
+    <div class="capa">
+      <h2 id="t-comercio-fin" tabindex="-1">Abramos tu tienda</h2>
+      <p>Cuéntale a Zip qué vendes, en qué tallas o colores y cómo lo entregas.</p>
+      <div class="acciones"><a class="tecla tecla--oscura" data-cta href="#cotizar/comercio">Cotizar mi tienda</a><a class="tecla tecla--linea" href="#soluciones">Elegir otra solución</a></div>
+    </div>
+    <div data-hueco="cierre"><img class="respaldo" src="/img/zip-feliz.webp" alt="" width="420" height="420" loading="lazy" /></div>
+  </section>
+</div>

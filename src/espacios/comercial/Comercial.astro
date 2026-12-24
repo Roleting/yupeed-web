@@ -1,0 +1,155 @@
+---
+import './estilo.css';
+import { PEDIDO, SEMANA, TOTAL } from './contenido';
+import { calcular, FINAL, HOY0, IGV, LIMITE, LISTA, monto, PAPELES, soles, TOPE, VIGENCIAS } from './logica';
+const c = calcular({ lineas: [{ id: 'pastillas', n: 1 }, { id: 'mano', n: 2 }, { id: 'foco', n: 1 }], descuento: 0, igv: 'incluido' });
+if (c.total !== TOTAL) throw new Error('La cotización de los pasos no cuadra con la lista');
+---
+<div class="vista esp comercial" id="vista-comercial" data-vista="comercial" data-luz="claro" hidden>
+  <section class="comercial-entrada" data-ancla="comercial" data-tramo="entrada" data-luz="claro" aria-labelledby="t-comercial">
+    <h1 class="esp-titulo comercial-titulo" id="t-comercial" tabindex="-1"><span>Herramientas</span> <span>comerciales</span></h1>
+    <p class="entradilla comercial-entrada__dice capa">Cotizaciones que salen rápido y seguimiento para que nadie se quede esperando.</p>
+    <div class="comercial-entrada__marca capa">
+      <p data-marca aria-live="polite"><span>Pisa los números.</span> <span>Zip imprime el monto.</span></p>
+      <div class="comercial-teclas" role="group" aria-label="Teclado numérico" data-teclas>
+        {[7, 8, 9, 4, 5, 6, 1, 2, 3, 0].map((d) => <button type="button" data-cifra={d}>{d}</button>)}
+      </div>
+      <button type="button" class="tecla tecla--oscura" data-borra>Borrar</button>
+    </div>
+    <div class="comercial-entrada__hueco" data-hueco="entrada"></div>
+    <div class="comercial-entrada__zip"><p data-papel aria-hidden="true">S/ 0</p><img class="respaldo" src="/img/zip-caja.webp" alt="" width="640" height="760" loading="lazy" /></div>
+  </section>
+
+  <section class="comercial-pasos" data-ancla="como-funciona" data-tramo="pasos" data-luz="lavanda" aria-labelledby="t-comercial-pasos">
+    <div class="esp-fijo comercial-boca" data-fijo aria-hidden="true"><div class="comercial-boca__hueco" data-hueco="boca"><img class="respaldo" src="/img/zip-caja.webp" alt="" width="640" height="760" loading="lazy" /></div></div>
+    <div class="comercial-tira" data-tira>
+      <h2 id="t-comercial-pasos" tabindex="-1">Así sale una cotización</h2>
+      <p class="comercial-tira__pie" data-tira-monto>Taller de ejemplo, lunes 10:12 a. m.</p>
+      <ol class="comercial-tira__pasos">
+        <li class="comercial-paso">
+          <h3>Te piden precio</h3>
+          <blockquote class="comercial-pide">¿Cuánto me sale cambiar las pastillas de freno?<cite>Rosa, por WhatsApp</cite></blockquote>
+          <p>Queda anotado quién, qué y a qué hora. Aunque estés debajo de un carro.</p>
+        </li>
+        <li class="comercial-paso">
+          <h3>La armas con tu lista</h3>
+          <dl class="comercial-cuenta">
+            {PEDIDO.map((p) => <div><dt>{p.n} {p.t}</dt><dd>{monto(p.importe)}</dd></div>)}
+            <div class="comercial-cuenta__sub"><dt>Antes de IGV</dt><dd>{monto(c.base)}</dd></div>
+            <div class="comercial-cuenta__sub"><dt>IGV {IGV} %</dt><dd>{monto(c.igv)}</dd></div>
+            <div class="comercial-cuenta__total"><dt>Total</dt><dd>{soles(c.total)}</dd></div>
+          </dl>
+          <p>Tus precios ya están adentro. Eliges, pones la cantidad y la suma sale sola.</p>
+        </li>
+        <li class="comercial-paso comercial-paso--marca">
+          <h3>Sale con tu marca y su fecha</h3>
+          <div class="comercial-membrete"><b>Tu logo</b><span>Válida hasta el viernes</span></div>
+          <p>El cliente ve quién le cotiza y hasta cuándo vale. Sin fotos de cuadernos.</p>
+          <span class="comercial-sello" data-sello>Enviada<small>lunes 10:20</small></span>
+        </li>
+        <li class="comercial-paso">
+          <h3>Se le recuerda al cliente</h3>
+          <ol class="comercial-semana">{SEMANA.map((s) => <li class={s.que ? 'comercial-semana__si' : ''}><b>{s.d}</b><span>{s.que}</span></li>)}</ol>
+          <p>Si no contesta en dos días, le llega un mensaje amable: «Hola, Rosa. ¿Pudiste verla?».</p>
+        </li>
+        <li class="comercial-paso">
+          <h3>Sabes en qué quedó</h3>
+          <ul class="comercial-estados"><li class="ya">Enviada, lunes</li><li class="ya">Vista, martes</li><li class="hoy">Te preguntó algo, hoy</li><li>Aceptada o vencida</li></ul>
+          <p>Lo ves sin llamar a nadie. Y sabes a quién te toca responder.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="comercial-vuelo" data-tramo="vuelo">
+      <div class="comercial-hoja" data-hoja>
+        <p class="comercial-hoja__n"><b data-calca>Tu logo</b><span data-calca>Cotización de ejemplo</span></p>
+        <p class="comercial-hoja__q" data-calca>Para Rosa</p>
+        {PEDIDO.map((p) => <div class="comercial-hoja__f"><span data-calca>{p.n} {p.t}</span><span data-calca>{monto(p.importe)}</span></div>)}
+        <div class="comercial-hoja__f"><span data-calca>Válida hasta el viernes</span></div>
+        <p class="comercial-hoja__t" data-calca>{soles(c.total)}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="comercial-ejemplo" data-ancla="ejemplo" data-tramo="ejemplo" data-luz="claro" aria-labelledby="t-comercial-ej">
+    <div class="esp-fijo comercial-ejemplo__fijo" data-fijo>
+      <h2 id="t-comercial-ej" tabindex="-1">El lunes mandaste cinco cotizaciones. <span data-es-dia>Es jueves.</span></h2>
+      <div class="comercial-ejemplo__hueco" data-hueco="ejemplo"></div>
+      <ol class="comercial-papeles" data-papeles aria-label="Cotizaciones del taller de ejemplo">
+        {PAPELES.map((p) => <li><div><i data-e></i><b>{p.cliente}</b><span>{p.que}</span><strong>{soles(p.total)}</strong></div></li>)}
+      </ol>
+      <div class="comercial-mando">
+        <p class="comercial-mando__lee" data-lee aria-live="polite"></p>
+        <div class="comercial-mando__fila">
+          <label class="comercial-semanero"><span>Pasa los días</span><input type="range" min="0" max="5" step="1" value="3" data-dia /><i aria-hidden="true">{['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'].map((d) => <b>{d}</b>)}</i></label>
+          <button type="button" class="comercial-palanca" role="switch" aria-checked="false" data-seguimiento><i aria-hidden="true"></i><span>Seguimiento</span></button>
+          <p class="comercial-mando__nota">Taller de ejemplo. El seguimiento no vende por ti: hace que ninguna se te pierda de vista.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comercial-demo" data-ancla="demo" data-tramo="demo" data-luz="claro" data-guarda-vuelve aria-labelledby="t-comercial-demo">
+    <div class="comercial-demo__caja">
+      <header class="comercial-demo__cabeza capa">
+        <h2 id="t-comercial-demo" tabindex="-1">Arma una cotización y se imprime</h2>
+        <p class="globo" data-globo-c aria-live="polite">Toca lo que te pidieron. Yo lo sumo.</p>
+      </header>
+      <div class="comercial-caja capa" data-caja>
+        <div class="comercial-para"><label for="comercial-cliente">¿Para quién es?</label><input id="comercial-cliente" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Nombre del cliente" data-cliente /></div>
+        <div class="comercial-lista">
+          <h3 id="t-comercial-lista">Lista de precios de un taller de ejemplo</h3>
+          <div role="group" aria-labelledby="t-comercial-lista" data-lista>
+            {LISTA.map((l) => <button type="button" data-concepto={l.id}><span>{l.nombre}</span>{' '}<b>{monto(l.precio)}</b></button>)}
+          </div>
+        </div>
+        <div class="comercial-pantalla">
+          <ul data-lineas aria-label="Lo que lleva la cotización"></ul>
+          <p class="comercial-pantalla__nada" data-nada>Toca un concepto y entra aquí.</p>
+          <dl data-cuenta></dl>
+        </div>
+        <div class="comercial-ajustes">
+          <div class="comercial-descuento"><label for="comercial-desc">Descuento</label><output for="comercial-desc" data-desc-o>0 %</output><input id="comercial-desc" type="range" min="0" max={TOPE} step="1" value="0" data-desc style={`--limite:${(LIMITE / TOPE) * 100}%`} /><p data-desc-t></p></div>
+          <fieldset><legend>IGV de {IGV} %</legend><div class="comercial-llaves"><label><input type="radio" name="comercial-igv" value="incluido" checked /><span>Incluido</span></label><label><input type="radio" name="comercial-igv" value="aparte" /><span>Aparte</span></label></div></fieldset>
+          <fieldset><legend>Días que vale</legend><div class="comercial-llaves">{VIGENCIAS.map((v) => <label><input type="radio" name="comercial-vigencia" value={v} checked={v === 7} /><span>{v}</span></label>)}</div></fieldset>
+          <div class="comercial-nota"><label for="comercial-nota">Nota, si hace falta</label><input id="comercial-nota" type="text" maxlength="60" autocomplete="off" placeholder="Incluye revisión de frenos" data-nota /></div>
+        </div>
+        <div class="comercial-envia">
+          <div class="comercial-visto" data-visto hidden><p data-visto-t></p><button type="button" class="tecla" data-aprueba>Aprobar como dueño</button><button type="button" class="tecla tecla--linea" data-rebaja>Dejarlo en {LIMITE}&nbsp;%</button></div>
+          <p class="comercial-envia__aviso" data-aviso hidden></p>
+          <button type="button" class="tecla" data-imprime>Imprimir y enviar</button>
+          <button type="button" class="enlace-texto" data-limpia>Empezar otra</button>
+          <p class="comercial-envia__lista" data-enviadas></p>
+        </div>
+      </div>
+      <div class="comercial-demo__lado">
+        <div class="comercial-rollo" data-rollo><p class="comercial-rollo__aqui">Aquí sale tu cotización</p><div class="comercial-boleta" data-boleta aria-live="off"></div></div>
+        <div class="comercial-demo__hueco" data-hueco="demo"><img class="respaldo" src="/img/zip-caja.webp" alt="" width="640" height="760" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comercial-grafico" data-ancla="grafico" data-tramo="grafico" data-tapa="lavanda" data-guarda-vuelve aria-labelledby="t-comercial-gr">
+    <div class="comercial-grafico__cabeza">
+      <div class="comercial-toca"><h2 id="t-comercial-gr" tabindex="-1">¿A quién le toca hoy?</h2><strong data-toca aria-live="polite"></strong></div>
+      <div class="comercial-turno">
+        <p data-toca-t aria-live="polite"></p>
+        <div class="comercial-turno__acciones"><button type="button" class="tecla tecla--oscura" data-atiende></button><button type="button" class="enlace-texto" data-otra-vez>Volver al jueves</button></div>
+        <div class="comercial-hoy"><label for="comercial-hoy">Hoy es <output for="comercial-hoy" data-hoy-o>jueves</output></label><div><input id="comercial-hoy" type="range" min={HOY0} max={FINAL} step="1" value={HOY0} data-hoy /><button type="button" class="tecla tecla--linea" data-manana>Pasar un día</button></div></div>
+      </div>
+    </div>
+    <figure class="comercial-cintas">
+      <div data-cintas></div>
+      <figcaption><span class="comercial-clave"><i class="tuya"></i>Cinta blanca: tuya, de la demo</span><span class="comercial-clave"><i></i>Cinta lila con borde punteado: de ejemplo</span><span>Cada cinta avanza un día por columna y se dobla cuando cambia de estado. Es una simulación: tus clientes de verdad deciden solos.</span></figcaption>
+    </figure>
+    <div class="comercial-caminos"><h3 id="t-comercial-caminos">El camino de cada una</h3><div role="group" aria-labelledby="t-comercial-caminos" data-caminos></div><p data-camino aria-live="polite"></p></div>
+  </section>
+
+  <section class="esp-fin comercial-fin" data-ancla="cierre" data-tramo="cierre" data-luz="oscuro" data-guarda-vuelve aria-labelledby="t-comercial-fin">
+    <div class="capa">
+      <h2 id="t-comercial-fin" tabindex="-1">¿Quién sigue esperando tu precio?</h2>
+      <p data-fin>Cuéntale a Zip cómo cotizas hoy y qué se te escapa.</p>
+      <div class="acciones"><a class="tecla" data-cta href="#cotizar/comercial">Cotizar mi herramienta</a><a class="tecla tecla--linea" href="#soluciones">Elegir otra solución</a></div>
+    </div>
+    <div data-hueco="cierre"><b class="respaldo comercial-fin__monto" data-monto aria-hidden="true">S/ ?</b></div>
+  </section>
+</div>

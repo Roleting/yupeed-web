@@ -1,0 +1,135 @@
+---
+import './estilo.css';
+import { CAPAS_JUGUETE, ESCALAS, GIRO, INVITA, TALLAS } from './contenido';
+import { CAPAS, TIPOS, TOTAL } from './logica';
+import { CLASES } from './proceso';
+import { AJENO, PROVEEDORES, TOPE } from './quesera';
+const flecha = (d: string) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+const IZQ = flecha('M10 3L5 8l5 5'), DER = flecha('M6 3l5 5-5 5'), MENOS = flecha('M3 8h10'), MAS = flecha('M3 8h10M8 3v10');
+---
+<div class="vista esp medida" id="vista-medida" data-vista="medida" data-luz="oscuro" hidden>
+  <section class="medida-entrada" data-ancla="medida" data-tramo="entrada" data-luz="oscuro" data-arrastra data-losa="0" data-mundo="0" aria-labelledby="t-medida">
+    <h1 class="medida-titulo" id="t-medida" tabindex="-1"><span>Soluciones</span> <span>a medida</span></h1>
+    <div class="medida-entrada__texto capa">
+      <p class="entradilla">Cuando ningún programa te calza, lo construimos a la medida de cómo trabajas.</p>
+      <div class="medida-mandos" role="group" aria-label="Gira las capas del cubo">
+        {CAPAS_JUGUETE.map((t, i) => (
+          <div class="medida-mandos__capa" style={`--i:${i}`}>
+            <button type="button" data-capa={i} data-cuarto="-1" aria-label={`Girar a la izquierda la capa ${t.toLowerCase()}`} set:html={IZQ} />
+            <span>{t}</span>
+            <button type="button" data-capa={i} data-cuarto="1" aria-label={`Girar a la derecha la capa ${t.toLowerCase()}`} set:html={DER} />
+          </div>
+        ))}
+      </div>
+      <p class="medida-entrada__dice" data-dice role="status">{INVITA}</p>
+    </div>
+    <div class="medida-entrada__hueco" data-hueco="entrada"><img class="respaldo" src="/img/s-medida.webp" alt="" width="360" height="360" loading="lazy" /></div>
+  </section>
+
+  <section class="medida-zoom" data-ancla="como-funciona" data-tramo="zoom" data-luz="oscuro" aria-label="Cómo funciona, paso a paso">
+    <div class="esp-fijo medida-zoom__fijo" data-fijo>
+      <div class="medida-marcos" data-marcos aria-hidden="true">{ESCALAS.map((e) => <i><b>{e.marco}</b></i>)}</div>
+      <ol class="medida-escalas" data-escalas>
+        {ESCALAS.map((e, i) => <li class={`medida-escala medida-escala--${i}`}><h2 tabindex={i ? undefined : '-1'}>{e.t}</h2><p>{e.d}</p></li>)}
+      </ol>
+      <p class="medida-escala medida-escala--4" data-giro><span>{GIRO}</span></p>
+      <div class="medida-regla" role="group" aria-label="Ir a una escala">
+        <span data-regla-t aria-hidden="true">{ESCALAS[0].regla}</span>
+        {ESCALAS.map((e, i) => <button type="button" data-escala={i} aria-label={`Ver ${e.t.toLowerCase()}`} aria-current={i ? undefined : 'step'}><i style={`--l:${[13, 20, 29, 40][i]}px`}></i></button>)}
+      </div>
+      <div class="medida-zoom__sistema" data-hueco="sistema"></div>
+      <div class="medida-zoom__escala" data-hueco="escala"></div>
+    </div>
+  </section>
+
+  <section class="medida-quesos" data-ancla="ejemplo" data-tramo="quesos" data-luz="oscuro" aria-labelledby="t-medida-ej">
+    <div class="esp-fijo medida-quesos__fijo" data-fijo>
+      <div class="medida-quesos__texto capa">
+        <h2 id="t-medida-ej" tabindex="-1">Catorce audios antes del desayuno</h2>
+        <p class="medida-quesos__guia">Una planta de quesos de ejemplo, en Cajamarca. Cada mañana 14 proveedores dejan su leche y dictan los litros por audio. En el cuaderno siempre se pierde alguno.</p>
+        <div class="medida-con" role="group" aria-label="Con qué se anota">
+          <button type="button" data-modo="0" aria-pressed="false">Con un programa de ventas</button>
+          <button type="button" data-modo="1" aria-pressed="true">Con uno a su medida</button>
+        </div>
+        <div class="medida-audio" data-audio>
+          <div class="medida-audio__onda" data-onda aria-hidden="true"></div>
+          <p class="medida-audio__dice">Soy <b data-quien>{PROVEEDORES[0].nombre}</b>. Hoy dejo
+            <span class="medida-cuanto"><button type="button" data-cuanto="litros" data-mas="-1" aria-label="Un litro menos" set:html={MENOS} /><output data-litros>{PROVEEDORES[0].litros} litros</output><button type="button" data-cuanto="litros" data-mas="1" aria-label="Un litro más" set:html={MAS} /></span>, a
+            <span class="medida-cuanto"><button type="button" data-cuanto="grados" data-mas="-1" aria-label="Un grado menos" set:html={MENOS} /><output data-grados>{PROVEEDORES[0].grados} grados</output><button type="button" data-cuanto="grados" data-mas="1" aria-label="Un grado más" set:html={MAS} /></span>.</p>
+          <button type="button" class="tecla tecla--chica" data-llega>Que llegue {PROVEEDORES[0].nombre}</button>
+        </div>
+        <p class="medida-quesos__pasa" data-pasa role="status">Regla de esta planta: si pasa de {TOPE} grados, el porongo se aparta.</p>
+        <ol class="medida-cuaderno" data-cuaderno aria-label="Registro de la mañana">{PROVEEDORES.map((p) => <li><b>{p.nombre}</b><span></span></li>)}</ol>
+        <dl class="medida-ajeno" data-ajeno hidden>{AJENO.map((a) => <div><dt>{a.campo}</dt><dd></dd></div>)}</dl>
+        <p class="medida-quesos__suma" data-suma></p>
+      </div>
+      <div class="medida-quesos__hueco" data-hueco="quesos"></div>
+    </div>
+  </section>
+
+  <section class="medida-reglas" data-ancla="demo" data-tramo="reglas" data-luz="oscuro" data-guarda-vuelve data-arrastra aria-labelledby="t-medida-demo">
+    <div class="medida-reglas__hueco" data-hueco="reglas"></div>
+    <div class="medida-reglas__panel capa">
+      <h2 id="t-medida-demo" tabindex="-1">Gira el cubo y cambian las reglas</h2>
+      <div class="medida-ruedas" role="group" aria-label="Arma tu regla girando las tres capas">
+        {CAPAS.map((c, k) => (
+          <div class={`medida-rueda medida-rueda--${k}`} data-rueda={k}>
+            <button type="button" data-cara="-1" aria-label={`${c.nombre}: opción anterior`} set:html={IZQ} />
+            <p><small>{c.nombre}</small><b data-texto>{c.caras[0].texto}</b></p>
+            <button type="button" data-cara="1" aria-label={`${c.nombre}: opción siguiente`} set:html={DER} />
+          </div>
+        ))}
+      </div>
+      <div class="medida-opina" data-opina data-tipo="molesta" aria-live="polite">
+        <p class="medida-opina__frase" data-frase></p>
+        <p class="medida-opina__dice"><i aria-hidden="true"></i><span><b data-tipo-t></b> <span data-opina-t></span></span></p>
+        <button type="button" class="enlace-texto" data-arregla hidden></button>
+      </div>
+      <button type="button" class="tecla" data-prueba>Probarla con tres casos</button>
+      <ol class="medida-casos" data-casos></ol>
+      <div class="medida-hallazgos">
+        <p data-hallazgos-t></p>
+        <ul data-hallazgos>{Object.entries(TIPOS).map(([k, t]) => <li data-tipo={k}><i aria-hidden="true"></i>{t}</li>)}</ul>
+        <p class="medida-hallazgos__nota">Una ferretería de ejemplo, con casos de muestra. Son {TOTAL} reglas posibles con doce textos: las tuyas las escribes tú.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="medida-mapa" data-ancla="grafico" data-tramo="mapa" data-tapa="blanco" data-guarda-vuelve aria-labelledby="t-medida-mapa">
+    <header class="medida-mapa__cabeza">
+      <h2 id="t-medida-mapa" tabindex="-1">Tu proceso, antes y después</h2>
+      <p>Arma el camino que sigue hoy un pedido, un trámite o lo que más te cansa. Toca los pasos que te gustaría que cambien.</p>
+    </header>
+    <div class="medida-mapa__tabla">
+      <div class="medida-mapa__hoy">
+        <h3>Hoy <span data-cuenta-hoy></span></h3>
+        <ol class="medida-mapa__pasos" data-pasos-hoy aria-label="Pasos de hoy, en orden"></ol>
+        <div class="medida-mapa__mandos" role="group" aria-label="Paso elegido">
+          <span data-elegido></span>
+          <button type="button" data-mueve="-1">Subir</button><button type="button" data-mueve="1">Bajar</button><button type="button" data-quita>Quitar</button>
+        </div>
+        <div class="medida-mapa__agrega" role="group" aria-label="Agregar un paso">{Object.entries(CLASES).map(([k, c]) => <button type="button" data-agrega={k}><i class={`medida-clase medida-clase--${k}`} aria-hidden="true"></i>{c.corto}</button>)}</div>
+      </div>
+      <div class="medida-mapa__cintas" data-cintas aria-hidden="true"></div>
+      <div class="medida-mapa__despues">
+        <h3>Después <span data-cuenta-despues></span></h3>
+        <ol class="medida-mapa__bloques" data-bloques-despues aria-label="Cómo quedaría"></ol>
+      </div>
+    </div>
+    <div class="medida-mapa__pie">
+      <p class="medida-mapa__lee" data-lee role="status"></p>
+      <div class="medida-mapa__consejo" data-consejo><p data-consejo-t></p><button type="button" class="tecla tecla--oscura tecla--chica" data-consejo-b></button></div>
+      <p class="medida-mapa__nota">Cuenta pasos y esperas, no horas ni dinero: eso se mide contigo. <button type="button" class="enlace-texto" data-de-cero>Empezar en blanco</button></p>
+    </div>
+  </section>
+
+  <section class="esp-fin medida-fin" data-ancla="cierre" data-tramo="cierre" data-luz="lavanda" data-guarda-vuelve aria-labelledby="t-medida-fin">
+    <div class="capa">
+      <h2 id="t-medida-fin" tabindex="-1">¿De qué tamaño es lo tuyo?</h2>
+      <div class="medida-tallas" role="group" aria-label="Tamaño de lo que necesitas">{TALLAS.map((t, i) => <button type="button" data-talla={i} aria-pressed={i === 0 ? 'true' : 'false'}>{t.t}</button>)}</div>
+      <p data-talla-t role="status">{TALLAS[0].d}</p>
+      <div class="acciones"><a class="tecla tecla--oscura" data-cta href="#cotizar/medida">{TALLAS[0].cta}</a><a class="tecla tecla--linea" href="#soluciones">Elegir otra solución</a></div>
+    </div>
+    <div data-hueco="cierre"><img class="respaldo" src="/img/zip.webp" alt="" width="360" height="360" loading="lazy" /></div>
+  </section>
+</div>

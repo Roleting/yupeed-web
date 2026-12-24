@@ -1,0 +1,104 @@
+---
+import './estilo.css';
+import { CORTE, DUDAS, PISOS_T } from './contenido';
+import { ALMACEN, PEDIDO, PRODUCTOS, soles } from './logica';
+const pct = (n: number) => `${(((n + 0.5 - PEDIDO.min) / (PEDIDO.max - PEDIDO.min)) * 100).toFixed(1)}%`;
+---
+<div class="vista esp sistemas" id="vista-sistemas" data-vista="sistemas" data-luz="oscuro" hidden>
+  <section class="sistemas-entrada" data-ancla="sistemas" data-tramo="entrada" data-luz="oscuro" aria-labelledby="t-sistemas">
+    <h1 class="sistemas-titulo" id="t-sistemas" tabindex="-1" data-titulo>Sistemas empresariales</h1>
+    <div class="sistemas-entrada__hueco" data-hueco="entrada"><div class="sistemas-mini" data-mini aria-hidden="true"></div></div>
+    <div class="sistemas-entrada__texto capa">
+      <p class="entradilla">Cada barra es lo que te queda de un producto ese día. Vende una unidad y mira cómo baja el resto de la semana.</p>
+      <button type="button" class="tecla" data-vende>Vender una unidad</button>
+      <p class="sistemas-lee" data-lee role="status"></p>
+    </div>
+    <div class="rotulo rotulo--barra" data-rotulo="barra" aria-hidden="true"><i></i><p><span data-barra-t></span><b data-barra-n></b></p></div>
+    <div class="rotulo rotulo--chico" data-rotulo="zip" aria-hidden="true"><i></i><p data-zip-t></p></div>
+  </section>
+
+  <section class="sistemas-capas" data-ancla="como-funciona" data-tramo="capas" data-luz="oscuro" aria-labelledby="t-sis-capas">
+    <div class="esp-fijo sistemas-capas__fijo" data-fijo>
+      <h2 class="capa" id="t-sis-capas" tabindex="-1">Anotas la venta una vez y el resto baja solo</h2>
+      <div class="sistemas-capas__hueco" data-hueco="capas"></div>
+      <Fragment set:html={CORTE} />
+      {DUDAS.map((d, i) => <p class="duda" data-duda={i} aria-hidden="true">{d}</p>)}
+      <ol class="pisos" data-pisos>
+        {PISOS_T.map((p, i) => <li class={`piso ${i > 1 ? 'piso--izq' : 'piso--der'}`} data-piso={i}><i aria-hidden="true"></i><div><h3>{p.t}</h3><p>{p.d}</p><strong>{p.fin}</strong></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sistemas-pedido" data-ancla="ejemplo" data-tramo="ejemplo" data-luz="oscuro" aria-labelledby="t-sis-ej">
+    <div class="esp-fijo sistemas-pedido__fijo" data-fijo>
+      <div class="sistemas-pedido__texto capa">
+        <h2 id="t-sis-ej" tabindex="-1">Te piden <span class="cifra" data-pedido-n>{PEDIDO.inicial}</span> cajas para mañana. ¿Alcanza?</h2>
+        <div class="cota" style={`--a:${pct(ALMACEN.hay - ALMACEN.minimo)};--b:${pct(ALMACEN.hay)}`}>
+          <label class="oculto" for="sis-pedido">Tamaño del pedido, en cajas</label>
+          <input id="sis-pedido" type="range" min={PEDIDO.min} max={PEDIDO.max} step="1" value={PEDIDO.inicial} data-pedido />
+          <div class="cota__zonas" aria-hidden="true"><span>Alcanza</span><span>Justo</span><span>No alcanza</span></div>
+        </div>
+        <p class="sistemas-pedido__respuesta" data-respuesta aria-live="polite"></p>
+        <div class="elige" role="group" aria-label="Quién contesta">
+          <button type="button" data-sistema="1" aria-pressed="true">Con sistema</button>
+          <button type="button" data-sistema="0" aria-pressed="false">Sin sistema</button>
+        </div>
+        <p class="sistemas-pedido__nota">Distribuidora de ejemplo: {ALMACEN.hay} cajas en el almacén, un mínimo de {ALMACEN.minimo} y un proveedor que vende de {ALMACEN.deA} en {ALMACEN.deA}.</p>
+      </div>
+      <div class="sistemas-pedido__hueco" data-hueco="ejemplo"></div>
+      {['pedido', 'pila', 'falta', 'camion'].map((n) => <div class={`rotulo rotulo--chico${n === 'pedido' || n === 'camion' ? ' abajo' : ''}`} data-rotulo={n} aria-hidden="true"><i></i><p></p></div>)}
+    </div>
+  </section>
+
+  <section class="sistemas-demo" data-ancla="demo" data-tramo="demo" data-luz="lavanda" data-guarda-vuelve aria-labelledby="t-sis-demo">
+    <div class="sistemas-demo__caja capa">
+      <h2 id="t-sis-demo" tabindex="-1">Registra una venta y mira qué se mueve</h2>
+      <div class="sistemas-demo__hueco" data-hueco="demo"><img class="respaldo" src="/img/s-sistemas.webp" alt="" width="360" height="360" loading="lazy" /></div>
+      <p class="globo sistemas-demo__globo" data-dice aria-live="polite">Es jueves y la bodega es tuya. Vende algo.</p>
+      <div class="registradora" data-registradora>
+        <div class="ticket" data-ticket><h3 data-ticket-dia>Ventas del jueves</h3><ol data-ticket-lista></ol><p>Caja de hoy <b data-ticket-total>{soles(0)}</b></p></div>
+        <div class="registradora__cuerpo">
+          <div class="registradora__pantalla" aria-hidden="true"><span data-pantalla-t></span><b data-pantalla-n></b></div>
+          <fieldset class="surtido"><legend class="oculto">Producto</legend>
+            {PRODUCTOS.map((p, i) => <label class="surtido__tecla" data-producto={p.id}><input type="radio" name="sis-producto" value={p.id} checked={i === 0} /><span><b>{p.nombre}</b><small>{soles(p.precio)}</small><i class="nivel" aria-hidden="true"><i data-nivel></i><i data-minimo></i></i><em data-queda></em></span></label>)}
+          </fieldset>
+          <div class="registradora__fila">
+            <div class="cantidad" role="group" aria-label="Cantidad"><button type="button" data-menos aria-label="Una menos">−</button><output data-cantidad aria-live="polite">3</output><button type="button" data-mas aria-label="Una más">+</button></div>
+            <button type="button" class="tecla registradora__vender" data-vender>Vender</button>
+          </div>
+          <div class="registradora__mas"><button type="button" class="tecla tecla--linea tecla--chica" data-anular>Anular la última</button><button type="button" class="tecla tecla--oscura tecla--chica" data-pasa>Pasar al viernes</button></div>
+        </div>
+      </div>
+      <ol class="mueve" data-mueve aria-label="Qué se movió">
+        {['Ventas', 'Stock', 'Compras', 'Caja'].map((t, i) => <li data-mueve-i={i}><h3>{t}</h3><b data-valor></b><span data-cambio></span></li>)}
+      </ol>
+      <p class="sistemas-demo__regla">Reglas de esta simulación: no se vende lo que no hay. Si un producto baja de su mínimo se pide solo, una sola vez, y llega cuando el proveedor puede. La caja suma únicamente las ventas del día. <button type="button" class="enlace-texto" data-reinicia>Volver a empezar</button></p>
+    </div>
+  </section>
+
+  <section class="sistemas-lamina" data-ancla="grafico" data-tramo="grafico" data-tapa="blanco" data-guarda-vuelve aria-labelledby="t-sis-graf">
+    <div class="lamina" data-lamina>
+      <header class="lamina__cabeza"><h2 id="t-sis-graf" tabindex="-1">Tu stock, día por día</h2><button type="button" class="tecla tecla--oscura tecla--chica" data-tabla aria-expanded="false" aria-controls="sis-tabla">Ver como tabla</button></header>
+      <div class="lamina__plano" data-plano>
+        <div class="lamina__dias" data-dias role="group" aria-label="Elige un día para leerlo"></div>
+        <div class="lamina__tiras" data-tiras></div>
+      </div>
+      <div class="lamina__tabla" id="sis-tabla" data-tabla-caja tabindex="0" role="region" aria-label="Stock por día, en tabla" hidden></div>
+      <div class="cajetin">
+        <div class="cajetin__lee" aria-live="polite"><h3 data-lee-dia></h3><ul data-lee-lista></ul></div>
+        <dl><div><dt>Escala</dt><dd data-escala></dd></div><div><dt>Datos</dt><dd data-datos></dd></div><div><dt>Cómo se lee</dt><dd><span class="muestra muestra--linea" aria-hidden="true"></span> lo que queda <span class="muestra muestra--minimo" aria-hidden="true"></span> el mínimo <span class="muestra muestra--llega" aria-hidden="true"></span> llegó compra</dd></div></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="esp-fin sistemas-fin" data-ancla="cierre" data-tramo="cierre" data-luz="oscuro" data-guarda-vuelve aria-labelledby="t-sis-fin">
+    <div class="capa">
+      <h2 id="t-sis-fin" tabindex="-1">Visto desde un solo lugar, todo encaja</h2>
+      <p><span class="solo-3d">Gira la escalera y se desarma: así se ven hoy tus ventas, tu stock y tu caja.</span><span class="solo-2d">Hoy tus ventas, tu stock y tu caja andan cada uno por su lado.</span> Cuéntale a Zip qué quieres juntar.</p>
+      <div class="acciones"><a class="tecla" data-cta href="#cotizar/sistemas">Cotizar mi sistema</a><a class="tecla tecla--linea" href="#soluciones">Elegir otra solución</a></div>
+    </div>
+    <div class="sistemas-fin__hueco" data-hueco="cierre"><img class="respaldo" src="/img/s-sistemas.webp" alt="" width="360" height="360" loading="lazy" /></div>
+    <div class="sistemas-fin__gira" data-arrastra aria-hidden="true"></div>
+    <button type="button" class="tecla tecla--oscura tecla--chica capa sistemas-fin__lado" data-otro-lado>Verla desde otro lado</button>
+  </section>
+</div>

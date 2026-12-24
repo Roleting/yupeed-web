@@ -1,0 +1,99 @@
+---
+import { CONCEPTOS } from '../espacios/conceptos/contenido';
+import { EQUIPO } from '../contenido/equipo';
+import { SOLUCIONES } from '../contenido/soluciones';
+import Marca from './Marca.astro';
+---
+<div class="vista" id="vista-inicio" data-vista="inicio">
+  <section class="portada" id="inicio" aria-labelledby="t-portada">
+    <div class="portada__titulo"><h1 id="t-portada" tabindex="-1">Del caos <br />al control.</h1></div>
+    <div class="portada__texto capa">
+      <p class="entradilla">Webs, sistemas y automatizaciones para que tu negocio avance sin que todo dependa de ti.</p>
+      <div class="acciones">
+        <a class="tecla" href="#soluciones">Elige con Zip</a>
+        <a class="tecla tecla--linea" href="#cotizar">Cuéntanos tu proyecto</a>
+      </div>
+      <p class="pendientes" data-pendientes hidden><b data-pendientes-n>8</b> <span data-pendientes-t>mensajes sin responder. Toca uno.</span></p>
+    </div>
+    <img class="respaldo respaldo--salto" src="/img/zip-salto.webp" alt="" width="900" height="600" loading="lazy" />
+  </section>
+
+  <section class="eleccion" id="soluciones" aria-labelledby="t-eleccion">
+    <div class="eleccion__fija" data-fija>
+      <div class="eleccion__cabeza capa">
+        <h2 id="t-eleccion" tabindex="-1">Dile a Zip qué necesitas.</h2>
+      </div>
+      <div class="ficha capa" data-ficha aria-live="polite">
+        <p class="ficha__nombre" data-ficha-nombre>Cada tecla es una solución</p>
+        <p class="ficha__linea" data-ficha-linea>Elige una y mira en qué se convierte Zip.</p>
+        <div class="ficha__acciones" data-ficha-acciones hidden>
+          <a class="tecla tecla--oscura" data-entrar href="#automatizaciones">Entrar</a>
+          <a class="enlace-texto" data-ficha-demo href="#automatizaciones/demo"><span class="en-ancho">Probar la demo</span><span class="en-movil">Demo</span></a>
+          <a class="tecla" data-ficha-cotizar href="#cotizar"><span class="en-ancho">Cotizar esto</span><span class="en-movil">Cotizar</span></a>
+          <p class="ficha__nota" data-ficha-nota hidden><span class="en-ancho">Este espacio todavía se está construyendo.</span><span class="en-movil">En obra</span></p>
+        </div>
+      </div>
+      <img class="respaldo respaldo--zip" data-respaldo-zip src="/img/zip.webp" alt="" width="420" height="420" loading="lazy" />
+      <ul class="teclado capa" data-teclado aria-label="Soluciones">
+        {SOLUCIONES.map((s, i) => (
+          <li><button type="button" data-solucion={s.id} data-i={i} aria-pressed="false"><span>{s.nombre}</span></button></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="ini-distrito" id="ciudad" data-sub="distrito" data-luz-escena="0" data-tramo="distrito" data-luz="oscuro" aria-labelledby="t-ciudad">
+    <div class="esp-fijo ini-distrito__fijo" data-fijo>
+      <div class="ini-distrito__texto capa">
+        <h2 id="t-ciudad" tabindex="-1">Tu negocio tiene su lugar</h2>
+        <p>Ocho negocios con un mensaje sin responder. Corre con Zip por el distrito y contesta cada uno.</p>
+        <div class="acciones"><a class="tecla" href="#distrito">Recorrer el distrito</a></div>
+      </div>
+      <div class="ini-distrito__hueco" data-hueco="distrito"><img class="respaldo" src="/img/distrito.webp" alt="" width="1000" height="640" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="ini-conceptos" id="conceptos" data-sub="conceptos" data-luz-escena="0.72" data-tramo="conceptos" data-luz="lavanda" aria-labelledby="t-conceptos">
+    <div class="esp-fijo ini-conceptos__fijo" data-fijo>
+      <div class="ini-conceptos__texto capa">
+        <h2 id="t-conceptos" tabindex="-1">Ábrelos, gíralos, pruébalos</h2>
+        <p>Son prototipos nuestros, con datos de ejemplo. Los hicimos para que veas cómo se siente antes de pedir el tuyo.</p>
+      </div>
+      <div class="ini-conceptos__hueco" data-hueco="conceptos" data-arrastra></div>
+      <div class="ini-conceptos__pie capa" data-ui>
+        <div class="elige" role="group" aria-label="Conceptos">
+          {CONCEPTOS.map((c, i) => <button type="button" data-concepto={i} aria-pressed={i === 0 ? 'true' : 'false'}>{c.nombre}</button>)}
+        </div>
+        <div class="ini-conceptos__uno" aria-live="polite"><h3 data-c-nombre>{CONCEPTOS[0].nombre}</h3><p data-c-texto>{CONCEPTOS[0].texto}</p><a class="tecla tecla--oscura" data-c-probar href={`#${CONCEPTOS[0].id}/demo`}>Probarlo</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ini-equipo" id="equipo" data-sub="equipo" data-luz-escena="1" data-tramo="equipo" data-luz="claro" aria-labelledby="t-equipo">
+    <div class="esp-fijo ini-equipo__fijo" data-fijo>
+      <div class="ini-equipo__cabeza capa"><h2 id="t-equipo" tabindex="-1">Detrás de Zip somos tres</h2><p data-equipo-dice aria-live="polite">Toca a cada uno: Zip solo camina cuando están los tres.</p></div>
+      <div class="ini-equipo__hueco" data-hueco="equipo"><img class="respaldo" src="/img/zip.webp" alt="" width="420" height="420" loading="lazy" /></div>
+      <div class="ini-equipo__gente capa" data-ui>
+        {EQUIPO.map((p, i) => <button type="button" data-persona={i} aria-pressed="false"><strong>{p.nombre}</strong><span>{p.ciudad}</span><em>{p.hace}</em></button>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="ini-final" id="empezar" data-sub="final" data-luz-escena="0" data-tramo="final" data-luz="oscuro" aria-labelledby="t-final">
+    <div class="ini-final__caja">
+      <div class="ini-final__texto capa">
+        <h2 id="t-final" tabindex="-1">Haz que tu negocio avance</h2>
+        <p>Cada consulta, un siguiente paso. El primero es contarnos cómo trabajas hoy.</p>
+        <div class="acciones"><a class="tecla" data-cta href="#cotizar">Cuéntale a Zip tu proyecto</a></div>
+      </div>
+      <div class="ini-final__hueco" data-hueco="final"><img class="respaldo" src="/img/zip-feliz.webp" alt="" width="420" height="420" loading="lazy" /></div>
+    </div>
+    <footer class="pie capa">
+      <a class="marca" href="#inicio" aria-label="Yupeed, volver al inicio"><Marca /></a>
+      <nav aria-label="Pie de página">
+        <a href="#soluciones">Soluciones</a><a href="#distrito">Distrito</a><a href="#conceptos">Conceptos</a><a href="#equipo">Equipo</a><a href="#cotizar">Cotizar</a>
+      </nav>
+      <p>Lima y Cajamarca, Perú</p>
+    </footer>
+  </section>
+</div>
